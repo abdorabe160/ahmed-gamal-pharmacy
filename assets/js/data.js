@@ -72,12 +72,25 @@ window.AGM = (function () {
     });
   }
 
+  /* بيانات الصيدلية (اختياري): بتظهر في فوتر المتجر بس لو فيها حاجة حقيقية */
+  function cleanPharmacy(p) {
+    if (!p || typeof p !== 'object') return null;
+    var out = {
+      address: typeof p.address === 'string' ? p.address.trim() : '',
+      hours: typeof p.hours === 'string' ? p.hours.trim() : '',
+      phone: typeof p.phone === 'string' ? p.phone.trim() : '',
+      licence: typeof p.licence === 'string' ? p.licence.trim() : ''
+    };
+    return (out.address || out.hours || out.phone || out.licence) ? out : null;
+  }
+
   function normalizeState(s) {
     if (!s || typeof s !== 'object') return null;
     return {
       items: clean(s.items),
       sample: s.sample !== false,
-      updatedAt: s.updatedAt || null
+      updatedAt: s.updatedAt || null,
+      pharmacy: cleanPharmacy(s.pharmacy)
     };
   }
 
@@ -166,7 +179,7 @@ window.AGM = (function () {
 
   return {
     KEY: KEY, num: num, norm: norm, money: money, status: status, needQty: needQty,
-    uid: uid, clean: clean, load: load, loadLocal: loadLocal, saveLocal: saveLocal,
+    uid: uid, clean: clean, cleanPharmacy: cleanPharmacy, load: load, loadLocal: loadLocal, saveLocal: saveLocal,
     loadDemo: loadDemo, demoInfo: demoInfo, photoSrc: photoSrc, hasPhoto: hasPhoto, isDemo: isDemo,
     clearLocal: clearLocal, dateAr: dateAr, esc: esc, toast: toast
   };

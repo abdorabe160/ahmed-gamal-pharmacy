@@ -786,11 +786,14 @@
 
   $('copyAllBtn').addEventListener('click', function () {
     var when = new Date().toISOString();
-    var payload = JSON.stringify({ updatedAt: when, items: state.items }, null, 2);
+    var ph = state.pharmacy || null;
+    var payload = JSON.stringify(ph ? { updatedAt: when, pharmacy: ph, items: state.items }
+                                   : { updatedAt: when, items: state.items }, null, 2);
     var msg = 'القائمة كاملة اتنسخت، ابعتها لنا وإحنا ننشرها';
     if (payload.length > 400000) {
       payload = JSON.stringify({
         updatedAt: when,
+        pharmacy: ph || undefined,
         items: state.items.map(function (m) {
           var o = {};
           for (var k in m) o[k] = m[k];
@@ -801,6 +804,28 @@
       msg = 'القائمة اتنسخت من غير الصور (الملف كبير) — الصور في النسخة الاحتياطية';
     }
     copyText(payload, msg);
+  });
+
+  /* ---------- بيانات الصيدلية ---------- */
+  function renderPharmacyForm() {
+    var ph = state.pharmacy || {};
+    ['address', 'hours', 'phone', 'licence'].forEach(function (k) {
+      var el = $('ph-' + k);
+      if (el) el.value = ph[k] || '';
+    });
+  }
+
+  $('phSave').addEventListener('click', function () {
+    var raw = {
+      address: $('ph-address').value,
+      hours: $('ph-hours').value,
+      phone: $('ph-phone').value,
+      licence: $('ph-licence').value
+    };
+    state.pharmacy = AGM.cleanPharmacy(raw);
+    save();
+    renderPharmacyForm();
+    AGM.toast(state.pharmacy ? 'بيانات الصيدلية اتحفظت' : 'كل الخانات فاضية، البلوك مش هيظهر');
   });
 
   /* ---------- boot ---------- */
@@ -814,6 +839,7 @@
     .then(function (s) {
       state = s;
       render();
+      renderPharmacyForm();
       renderPublishState();
     });
 })();

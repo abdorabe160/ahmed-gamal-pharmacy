@@ -210,10 +210,30 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  function renderPharmacy(p) {
+    var box = document.getElementById('footPharm');
+    var list = document.getElementById('footPharmList');
+    if (!box || !list) return;
+    if (!p) { box.hidden = true; return; }
+    var rows = [];
+    if (p.address) rows.push(['العنوان', AGM.esc(p.address)]);
+    if (p.hours) rows.push(['ساعات العمل', AGM.esc(p.hours)]);
+    if (p.phone) {
+      var tel = String(p.phone).replace(/[^0-9+]/g, '');
+      rows.push(['تليفون', '<a href="tel:' + AGM.esc(tel) + '">' + AGM.esc(p.phone) + '</a>']);
+    }
+    if (p.licence) rows.push(['رقم الترخيص', AGM.esc(p.licence)]);
+    list.innerHTML = rows.map(function (r) {
+      return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>';
+    }).join('');
+    box.hidden = rows.length === 0;
+  }
+
   Promise.all([AGM.load(), AGM.loadDemo()]).then(function (all) {
     var s = all[0];
     state = s;
     notice.hidden = !state.sample;
+    renderPharmacy(state.pharmacy);
     if (state.updatedAt) updated.textContent = 'آخر تحديث للبيانات: ' + AGM.dateAr(state.updatedAt);
     renderCats();
     render();

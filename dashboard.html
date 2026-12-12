@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212f">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212g">
 </head>
 <body>
 
@@ -84,6 +84,20 @@
     <div class="actions">
       <button class="btn" id="orderBtn" type="button">انسخ قائمة الطلب</button>
       <button class="btn btn-danger" id="clearSamplesBtn" type="button">امسح الأصناف التجريبية</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>بيانات الصيدلية</h2>
+    <p class="hint">اللي تكتبه هنا بيظهر في فوتر المتجر تحت «بيانات الصيدلية». سيب أي خانة فاضية ولو مش عايزها تظهر، ولو كلها فاضية البلوك مش بيظهر خالص.</p>
+    <div class="field-row">
+      <div class="field"><label for="ph-address">العنوان</label><input id="ph-address" placeholder="العنوان اللي يظهر للزوار"></div>
+      <div class="field"><label for="ph-hours">ساعات العمل</label><input id="ph-hours" placeholder="ساعات العمل اللي تظهر"></div>
+      <div class="field"><label for="ph-phone">تليفون للجمهور</label><input id="ph-phone" inputmode="tel" placeholder="اختياري"></div>
+      <div class="field"><label for="ph-licence">رقم الترخيص</label><input id="ph-licence" placeholder="اختياري"></div>
+    </div>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn btn-primary" id="phSave" type="button">حفظ بيانات الصيدلية</button>
     </div>
   </section>
 
@@ -183,9 +197,9 @@
   </div>
 </div>
 
-<script src="assets/js/data.js?v=20261212f"></script>
-<script src="assets/js/art.js?v=20261212f"></script>
-<script src="assets/js/scan.js?v=20261212f"></script>
-<script src="assets/js/dashboard.js?v=20261212f"></script>
+<script src="assets/js/data.js?v=20261212g"></script>
+<script src="assets/js/art.js?v=20261212g"></script>
+<script src="assets/js/scan.js?v=20261212g"></script>
+<script src="assets/js/dashboard.js?v=20261212g"></script>
 </body>
 </html>

@@ -1,6 +1,12 @@
 {
  "sample": true,
  "updatedAt": "2026-12-12T00:00:00+02:00",
+ "pharmacy": {
+  "address": "",
+  "hours": "",
+  "phone": "",
+  "licence": ""
+ },
  "items": [
   {
    "id": "s01",
