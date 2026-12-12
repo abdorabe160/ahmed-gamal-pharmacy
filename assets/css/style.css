@@ -68,9 +68,9 @@ button{font-family:inherit}
 .card{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;
   padding:9px 9px 5px;cursor:pointer;transition:.18s;font-family:inherit;box-shadow:0 1px 2px rgba(16,45,36,.05)}
 .card:hover{box-shadow:0 12px 28px rgba(12,60,45,.11);transform:translateY(-2px);border-color:#cfe3dc}
-.thumb{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;display:grid;place-items:center;
+.thumb{position:relative;aspect-ratio:16/11;border-radius:16px;overflow:hidden;display:grid;place-items:center;
   background:radial-gradient(130% 120% at 50% -10%,var(--t2,#e2ebe4),var(--t1,#f0f4f1))}
-.thumb svg{width:66%;height:auto;max-height:88%}
+.thumb svg{width:74%;height:auto;max-height:92%}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .badge{position:absolute;top:9px;inset-inline-start:9px;box-shadow:0 2px 6px rgba(15,45,35,.12)}
 .thumb .tag{position:absolute;top:9px;inset-inline-end:9px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;
