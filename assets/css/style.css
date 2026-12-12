@@ -64,7 +64,7 @@ img{max-width:100%}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;padding:9px 0}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .logo{display:grid;place-items:center;flex:0 0 auto}
-.logo svg{width:22px;height:22px;fill:var(--green)}
+.logo svg{width:22px;height:22px;display:block;fill:var(--green)}
 .brand h1{
   font-size:var(--fs-md);font-weight:800;line-height:1.35;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -375,3 +375,6 @@ summary{cursor:pointer;font-size:var(--fs-xs);font-weight:700}
   .price{font-size:18px}
   .stockline{font-size:var(--fs-xs)}
 }
+
+/* آخر تحديث: سطر هادي تحت التنبيه، بعيد عن اسم الصيدلية */
+.dash-meta{font-size:var(--fs-2xs);color:var(--muted);margin:var(--sp-3) 0 0}
