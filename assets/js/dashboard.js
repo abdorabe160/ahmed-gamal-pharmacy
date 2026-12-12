@@ -40,6 +40,7 @@
     var ok = AGM.saveLocal(state);
     if (!ok) AGM.toast('مش قادر أحفظ على الجهاز ده');
     render();
+    renderPublishState();
   }
 
   function row(m) {
@@ -338,25 +339,16 @@
   $('impFile').addEventListener('change', function () {
     var f = this.files && this.files[0];
     if (!f) return;
-    var name = f.name.toLowerCase();
+    if (/\.(xlsx|xls)$/i.test(f.name)) {
+      AGM.toast('الملف Excel. افتحه في إكسل واحفظه CSV UTF-8 وجرّب تاني.');
+      return;
+    }
     var reader = new FileReader();
     reader.onload = function () {
-      var buf = reader.result;
-      if (/\.(xlsx|xls)$/.test(name)) {
-        if (typeof XLSX === 'undefined') {
-          AGM.toast('ملف إكسل مش مقروء هنا. احفظه CSV من إكسل وجرّب تاني.');
-          return;
-        }
-        try {
-          var wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
-          var sh = wb.Sheets[wb.SheetNames[0]];
-          var rows = XLSX.utils.sheet_to_json(sh, { header: 1, raw: true, defval: '' });
-          handleRows(rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); }));
-        } catch (e) {
-          AGM.toast('مش قادر أقرا ملف إكسل ده');
-        }
-      } else {
-        handleRows(parseDelimited(decodeBytes(buf)));
+      try {
+        handleRows(parseDelimited(decodeBytes(reader.result)));
+      } catch (e) {
+        AGM.toast('مش قادر أقرا الملف ده');
       }
     };
     reader.readAsArrayBuffer(f);
@@ -463,20 +455,24 @@
   $('orderBtn').addEventListener('click', function () {
     var txt = orderLines();
     if (!txt) { AGM.toast('مفيش حاجة محتاجة طلب دلوقتي'); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { AGM.toast('قائمة الطلب اتنسخت'); },
-        function () { fallbackCopy(txt); });
-    } else { fallbackCopy(txt); }
+    copyText(txt, 'قائمة الطلب اتنسخت');
   });
 
-  function fallbackCopy(txt) {
+  function copyText(txt, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { AGM.toast(okMsg); },
+        function () { fallbackCopy(txt, okMsg); });
+    } else { fallbackCopy(txt, okMsg); }
+  }
+
+  function fallbackCopy(txt, okMsg) {
     var ta = document.createElement('textarea');
     ta.value = txt;
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); AGM.toast('قائمة الطلب اتنسخت'); }
+    try { document.execCommand('copy'); AGM.toast(okMsg); }
     catch (e) { AGM.toast('مش قادر أنسخ، اختار النص يدوي'); }
     ta.remove();
   }
@@ -490,59 +486,39 @@
     AGM.toast('اتمسحت الأصناف التجريبية');
   });
 
-  /* ---------- publish ---------- */
-  var cfg = AGM.ghConfig();
-  $('gh-owner').value = cfg.owner || 'abdorabe160';
-  $('gh-repo').value = cfg.repo || 'ahmed-gamal-pharmacy';
-  $('gh-token').value = cfg.token || '';
+  /* ---------- publish state + copy the full list ---------- */
+  var published = null;
 
-  function b64(str) {
-    var bytes = new TextEncoder().encode(str);
-    var bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
+  function renderPublishState() {
+    var el = $('publishState');
+    if (!el) return;
+    var local = AGM.loadLocal();
+    var pubWhen = published && published.updatedAt ? AGM.dateAr(published.updatedAt) : '';
+    if (local) {
+      el.textContent = 'في تعديلات محفوظة على الجهاز ده ولسه مش منشورة على الموقع' +
+        (pubWhen ? ' (آخر نسخة منشورة: ' + pubWhen + ')' : '') +
+        '. زوار الموقع بيشوفوا آخر نسخة منشورة لحد ما ننشر تعديلاتك.';
+    } else {
+      el.textContent = 'مفيش تعديلات محلية. اللي بيظهر على الموقع هو آخر نسخة منشورة' +
+        (pubWhen ? ': ' + pubWhen : '') + '.';
+    }
   }
 
-  $('publishBtn').addEventListener('click', function () {
-    var owner = $('gh-owner').value.trim();
-    var repo = $('gh-repo').value.trim();
-    var token = $('gh-token').value.trim();
-    var st = $('publishStatus');
-    if (!owner || !repo || !token) {
-      st.textContent = 'محتاج الحساب والمستودع والتوكن.';
-      $('ghBox').open = true;
-      return;
-    }
-    AGM.ghSave({ owner: owner, repo: repo, token: token });
-    st.textContent = 'بينشر…';
-    var path = 'data/medicines.json';
-    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + path;
-    var headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
-    var payload = JSON.stringify({ sample: false, updatedAt: new Date().toISOString(), items: state.items }, null, 2);
-
-    fetch(url + '?ref=main', { headers: headers })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (cur) {
-        var body = { message: 'تحديث بيانات المخزون من لوحة الصيدلية', content: b64(payload), branch: 'main' };
-        if (cur && cur.sha) body.sha = cur.sha;
-        return fetch(url, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
-      })
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        state.sample = false;
-        AGM.saveLocal(state);
-        render();
-        st.textContent = 'اتنشر. الموقع بياخد دقيقة تقريبًا يظهر فيه.';
-        AGM.toast('التحديث اتنشر');
-      })
-      .catch(function (err) {
-        st.textContent = 'النشر فشل (' + err.message + '). اتأكد من التوكن وصلاحية الكتابة.';
-      });
+  $('copyAllBtn').addEventListener('click', function () {
+    var payload = JSON.stringify({ updatedAt: new Date().toISOString(), items: state.items }, null, 2);
+    copyText(payload, 'القائمة كاملة اتنسخت، ابعتها لنا وإحنا ننشرها');
   });
 
   /* ---------- boot ---------- */
-  AGM.load().then(function (s) {
-    state = s;
-    render();
-  });
+  try { localStorage.removeItem('agm_gh_v1'); } catch (e) {}
+  fetch('data/medicines.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (p) { published = p; })
+    .catch(function () {})
+    .then(function () { return AGM.load(); })
+    .then(function (s) {
+      state = s;
+      render();
+      renderPublishState();
+    });
 })();

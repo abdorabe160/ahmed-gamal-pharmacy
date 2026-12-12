@@ -60,34 +60,19 @@
     <p class="hint">كل الأصناف اللي وصلت لحد الطلب أو خلصت، بالكمية المقترحة لكل واحد.</p>
     <div class="actions">
       <button class="btn" id="orderBtn" type="button">انسخ قائمة الطلب</button>
-      <button class="btn" id="backupBtn" type="button">نسخة احتياطية (JSON)</button>
       <button class="btn btn-danger" id="clearSamplesBtn" type="button">امسح الأصناف التجريبية</button>
     </div>
   </section>
 
   <section class="panel">
-    <h2>نشر التحديث على الموقع</h2>
-    <p class="hint">التعديلات محفوظة على الجهاز ده لوحده. لما تنشر، الأسعار والمخزون يظهروا لكل اللي يفتحوا الموقع.</p>
-    <details id="ghBox">
-      <summary>إعدادات النشر (GitHub)</summary>
-      <div class="field">
-        <label for="gh-owner">اسم الحساب</label>
-        <input id="gh-owner" value="abdorabe160" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="gh-repo">اسم المستودع</label>
-        <input id="gh-repo" value="ahmed-gamal-pharmacy" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="gh-token">GitHub token (صلاحية كتابة على المستودع)</label>
-        <input id="gh-token" type="password" placeholder="github_pat_…" autocomplete="off">
-      </div>
-      <p class="hint" style="margin-top:8px">التوكن بيتحفظ في المتصفح ده بس، ومش بيتبعت لأي حد غير GitHub.</p>
-    </details>
-    <div class="actions" style="margin-top:10px">
-      <button class="btn btn-primary" id="publishBtn" type="button">انشر التحديث</button>
-      <span id="publishStatus" class="hint" style="margin:0;align-self:center"></span>
+    <h2>نشر التعديلات على الموقع</h2>
+    <p class="hint" id="publishState">التعديلات اللي بتعملها هنا محفوظة على الجهاز ده بس.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyAllBtn" type="button">انسخ القائمة كاملة</button>
+      <button class="btn" id="exportBtn" type="button">تصدير CSV</button>
+      <button class="btn" id="backupBtn" type="button">نسخة احتياطية (JSON)</button>
     </div>
+    <p class="hint" style="margin-top:8px">زوار الموقع بيشوفوا آخر نسخة منشورة. انسخ القائمة كاملة وابعتها لنا في المحادثة، وإحنا ننشرها على الموقع.</p>
   </section>
 </main>
 
@@ -134,11 +119,11 @@
 <div class="modal" id="impModal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="im-title">
     <div class="sheet-head">
-      <h2 id="im-title">استيراد قائمة الأدوية</h2>
+      <h2 id="im-title">استيراد قائمة الأدوية (CSV)</h2>
       <button class="x" type="button" id="im-close" aria-label="إغلاق">✕</button>
     </div>
-    <p class="hint">من برنامج الصيدلية: اعمل تصدير Excel أو CSV، وبعدين اختار الملف هنا. لو الملف Excel ومش بيتقرأ، احفظه CSV من إكسل وجرّب تاني.</p>
-    <input type="file" id="impFile" accept=".csv,.txt,.xlsx,.xls,text/csv" style="margin:10px 0;font-size:13px">
+    <p class="hint">من برنامج الصيدلية: اعمل تصدير للملف، ولو طلع Excel افتحه في إكسل واختار «حفظ باسم» ← «CSV UTF-8»، وبعدين اختار ملف الـCSV هنا.</p>
+    <input type="file" id="impFile" accept=".csv,.txt,text/csv" style="margin:10px 0;font-size:13px">
     <div id="impMap" hidden>
       <p class="hint" id="impSummary"></p>
       <div class="field-row" id="impFields"></div>
@@ -158,7 +143,6 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer onerror="window.__noXLSX=1"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/dashboard.js"></script>
 </body>

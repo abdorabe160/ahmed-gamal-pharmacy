@@ -1,7 +1,6 @@
 /* صيدلية أحمد جمال — البيانات المشتركة بين المتجر ولوحة الصيدلية */
 window.AGM = (function () {
   var KEY = 'agm_state_v1';
-  var GHKEY = 'agm_gh_v1';
 
   function num(v) {
     if (typeof v === 'number') return isFinite(v) ? v : 0;
@@ -115,11 +114,6 @@ window.AGM = (function () {
     });
   }
 
-  function ghConfig() {
-    try { return JSON.parse(localStorage.getItem(GHKEY) || '{}'); } catch (e) { return {}; }
-  }
-  function ghSave(cfg) { try { localStorage.setItem(GHKEY, JSON.stringify(cfg)); } catch (e) {} }
-
   var toastTimer = null;
   function toast(msg) {
     var el = document.getElementById('toast');
@@ -138,6 +132,6 @@ window.AGM = (function () {
   return {
     KEY: KEY, num: num, norm: norm, money: money, status: status, needQty: needQty,
     uid: uid, clean: clean, load: load, loadLocal: loadLocal, saveLocal: saveLocal,
-    clearLocal: clearLocal, dateAr: dateAr, esc: esc, ghConfig: ghConfig, ghSave: ghSave, toast: toast
+    clearLocal: clearLocal, dateAr: dateAr, esc: esc, toast: toast
   };
 })();
