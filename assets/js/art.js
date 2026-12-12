@@ -21,10 +21,10 @@ window.ART = (function () {
   var DRAW = {
     'أقراص':
       '<ellipse cx="60" cy="103" rx="34" ry="6" fill="#0f2b22" opacity=".08"/>' +
-      '<circle cx="45" cy="66" r="30" fill="#ffffff" stroke="#5f9f86" stroke-width="3"/>' +
-      '<path d="M31 66h28" stroke="#5f9f86" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="45" cy="66" r="30" fill="#d6f1e6" stroke="#4f9a80" stroke-width="3"/>' +
+      '<path d="M31 66h28" stroke="#4f9a80" stroke-width="3" stroke-linecap="round"/>' +
       '<path d="M31 57a17 17 0 0 1 10-9" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".95"/>' +
-      '<circle cx="85" cy="41" r="18" fill="#d6f0e5" stroke="#5f9f86" stroke-width="3"/>' +
+      '<circle cx="85" cy="41" r="18" fill="#ffffff" stroke="#4f9a80" stroke-width="3"/>' +
       '<path d="M74 36a13 13 0 0 1 8-4" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>',
     'كبسولات':
       '<ellipse cx="60" cy="102" rx="30" ry="6" fill="#0f2b22" opacity=".08"/>' +
@@ -65,10 +65,10 @@ window.ART = (function () {
   var DRAW = {
     'أقراص':
       '<ellipse cx="60" cy="103" rx="34" ry="6" fill="#0f2b22" opacity=".08"/>' +
-      '<circle cx="45" cy="66" r="30" fill="#ffffff" stroke="#5f9f86" stroke-width="3"/>' +
-      '<path d="M31 66h28" stroke="#5f9f86" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="45" cy="66" r="30" fill="#d6f1e6" stroke="#4f9a80" stroke-width="3"/>' +
+      '<path d="M31 66h28" stroke="#4f9a80" stroke-width="3" stroke-linecap="round"/>' +
       '<path d="M31 57a17 17 0 0 1 10-9" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".95"/>' +
-      '<circle cx="85" cy="41" r="18" fill="#d6f0e5" stroke="#5f9f86" stroke-width="3"/>' +
+      '<circle cx="85" cy="41" r="18" fill="#ffffff" stroke="#4f9a80" stroke-width="3"/>' +
       '<path d="M74 36a13 13 0 0 1 8-4" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>',
     'كبسولات':
       '<ellipse cx="60" cy="102" rx="30" ry="6" fill="#0f2b22" opacity=".08"/>' +
