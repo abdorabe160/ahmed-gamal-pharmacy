@@ -47,7 +47,7 @@ button{font-family:inherit}
 
 /* search */
 .searchbox{position:relative;margin:14px 0 10px}
-.searchbox input{width:100%;padding:13px 42px 13px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;
+.searchbox input{width:100%;padding:13px 14px;padding-inline-end:42px;border-radius:14px;border:1px solid var(--line);background:#fff;
   font-size:15px;font-family:inherit;color:var(--ink);outline:none}
 .searchbox input:focus{border-color:var(--green-2);box-shadow:0 0 0 3px rgba(18,163,123,.13)}
 .searchbox .ico{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.5}
