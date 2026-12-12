@@ -59,6 +59,7 @@ window.AGM = (function () {
         minStock: num(m.minStock),
         uses: m.uses || '',
         barcode: m.barcode || '',
+        image: typeof m.image === 'string' ? m.image : '',
         sample: m.sample === true,
         updatedAt: m.updatedAt || null
       };

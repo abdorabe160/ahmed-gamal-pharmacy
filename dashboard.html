@@ -105,6 +105,18 @@
         <div class="field"><label for="f-company">الشركة</label><input id="f-company" placeholder="مثال: جلاكسو"></div>
         <div class="field"><label for="f-barcode">الباركود</label><input id="f-barcode" inputmode="numeric" placeholder="اختياري"></div>
       </div>
+      <div class="field">
+        <label>صورة المنتج (اختياري)</label>
+        <div class="imgfield">
+          <div class="imgprev" id="f-imgprev"></div>
+          <div class="imgbtns">
+            <button class="btn small" type="button" id="f-imgpick">اختار صورة</button>
+            <button class="btn small" type="button" id="f-imgclear">امسح الصورة</button>
+          </div>
+        </div>
+        <input type="file" id="f-imgfile" accept="image/*" style="display:none">
+        <p class="hint" style="margin:6px 0 0">الصورة بتتصغر وتتحفظ على الجهاز ده، وبتظهر في المتجر مكان الرسمة. لو مفيش صورة، المتجر بيرسم شكل الدواء لوحده.</p>
+      </div>
       <div class="field"><label for="f-scientific">الاسم العلمي / المادة الفعالة</label><input id="f-scientific" placeholder="اختياري"></div>
       <div class="field"><label for="f-uses">الفايدة / الاستخدام</label><textarea id="f-uses" placeholder="مثال: مسكن وخافض حرارة"></textarea></div>
       <div class="actions" style="margin-top:14px">
@@ -144,6 +156,7 @@
 </div>
 
 <script src="assets/js/data.js"></script>
+<script src="assets/js/art.js"></script>
 <script src="assets/js/dashboard.js"></script>
 </body>
 </html>

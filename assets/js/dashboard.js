@@ -3,6 +3,7 @@
   var view = 'all';
   var q = '';
   var editingId = null;
+  var pendingImage = '';
   var imp = { rows: null, headers: null, map: null };
 
   function $(id) { return document.getElementById(id); }
@@ -49,21 +50,24 @@
     var el = document.createElement('div');
     el.className = 'row';
     el.innerHTML =
-      '<div class="row-top"><div><h3>' + AGM.esc(m.name) +
-      (m.sample ? ' <span class="badge low" style="font-size:10.5px;vertical-align:middle">تجريبي</span>' : '') +
-      '</h3><p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ') || '—') + '</p></div>' +
-      '<span class="badge ' + st + '">' + LAB[st] + '</span></div>' +
-      '<div class="row-bottom"><div class="nums">' +
-      '<span>السعر <b>' + AGM.money(m.price) + '</b></span>' +
-      '<span>المخزون <b>' + AGM.num(m.stock) + '</b></span>' +
-      '<span>حد الطلب <b>' + AGM.num(m.minStock) + '</b></span>' +
-      (st !== 'ok' ? '<span class="need">اطلب ' + AGM.needQty(m) + '</span>' : '') +
-      '</div><div class="row-actions">' +
-      '<button class="mini" type="button" data-act="minus" data-id="' + m.id + '" aria-label="ناقص واحدة">−</button>' +
-      '<button class="mini" type="button" data-act="plus" data-id="' + m.id + '" aria-label="زود واحدة">+</button>' +
-      '<button class="mini" type="button" data-act="edit" data-id="' + m.id + '">تعديل</button>' +
-      '<button class="mini danger" type="button" data-act="del" data-id="' + m.id + '" aria-label="حذف">حذف</button>' +
-      '</div></div>';
+      '<div class="rthumb" style="' + ART.style(m.form) + '">' + ART.inner(m) + '</div>' +
+      '<div class="rmain">' +
+        '<div class="row-top"><div><h3>' + AGM.esc(m.name) +
+        (m.sample ? ' <span class="badge low" style="font-size:10.5px;vertical-align:middle">تجريبي</span>' : '') +
+        '</h3><p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ') || '—') + '</p></div>' +
+        '<span class="badge ' + st + '">' + LAB[st] + '</span></div>' +
+        '<div class="row-bottom"><div class="nums">' +
+        '<span>السعر <b>' + AGM.money(m.price) + '</b></span>' +
+        '<span>المخزون <b>' + AGM.num(m.stock) + '</b></span>' +
+        '<span>حد الطلب <b>' + AGM.num(m.minStock) + '</b></span>' +
+        (st !== 'ok' ? '<span class="need">اطلب ' + AGM.needQty(m) + '</span>' : '') +
+        '</div><div class="row-actions">' +
+        '<button class="mini" type="button" data-act="minus" data-id="' + m.id + '" aria-label="ناقص واحدة">−</button>' +
+        '<button class="mini" type="button" data-act="plus" data-id="' + m.id + '" aria-label="زود واحدة">+</button>' +
+        '<button class="mini" type="button" data-act="edit" data-id="' + m.id + '">تعديل</button>' +
+        '<button class="mini danger" type="button" data-act="del" data-id="' + m.id + '" aria-label="حذف">حذف</button>' +
+        '</div></div>' +
+      '</div>';
     return el;
   }
 
@@ -127,6 +131,51 @@
 
   /* ---------- form ---------- */
   var formModal = $('formModal');
+
+  function renderImagePreview() {
+    var box = $('f-imgprev');
+    if (!box) return;
+    var form = $('f-form').value;
+    box.setAttribute('style', ART.style(form));
+    box.innerHTML = pendingImage ? '<img src="' + pendingImage + '" alt="">' : ART.svg(form);
+  }
+
+  function compressImage(file, cb) {
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      var max = 720;
+      var scale = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      try { cb(c.toDataURL('image/jpeg', 0.82)); }
+      catch (e) { AGM.toast('مش قادر أجهز الصورة دي'); }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); AGM.toast('الملف ده مش صورة'); };
+    img.src = url;
+  }
+
+  $('f-imgpick').addEventListener('click', function () { $('f-imgfile').click(); });
+  $('f-imgclear').addEventListener('click', function () {
+    pendingImage = '';
+    renderImagePreview();
+    AGM.toast('اتشالت الصورة، هيرجع الرسم');
+  });
+  $('f-imgfile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    compressImage(f, function (data) {
+      pendingImage = data;
+      renderImagePreview();
+      AGM.toast('الصورة جاهزة');
+    });
+    this.value = '';
+  });
+  $('f-form').addEventListener('change', renderImagePreview);
+
   function openForm(m) {
     editingId = m ? m.id : null;
     $('fm-title').textContent = m ? 'تعديل دواء' : 'إضافة دواء';
@@ -139,6 +188,8 @@
     $('f-barcode').value = m ? m.barcode : '';
     $('f-scientific').value = m ? m.scientific : '';
     $('f-uses').value = m ? m.uses : '';
+    pendingImage = m && m.image ? m.image : '';
+    renderImagePreview();
     formModal.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(function () { $('f-name').focus(); }, 60);
@@ -147,6 +198,7 @@
     formModal.hidden = true;
     document.body.style.overflow = '';
     editingId = null;
+    pendingImage = '';
   }
   $('addBtn').addEventListener('click', function () { openForm(null); });
   $('fm-close').addEventListener('click', closeForm);
@@ -167,6 +219,7 @@
       barcode: $('f-barcode').value.trim(),
       scientific: $('f-scientific').value.trim(),
       uses: $('f-uses').value.trim(),
+      image: pendingImage || '',
       updatedAt: new Date().toISOString()
     };
     if (editingId) {
@@ -505,8 +558,22 @@
   }
 
   $('copyAllBtn').addEventListener('click', function () {
-    var payload = JSON.stringify({ updatedAt: new Date().toISOString(), items: state.items }, null, 2);
-    copyText(payload, 'القائمة كاملة اتنسخت، ابعتها لنا وإحنا ننشرها');
+    var when = new Date().toISOString();
+    var payload = JSON.stringify({ updatedAt: when, items: state.items }, null, 2);
+    var msg = 'القائمة كاملة اتنسخت، ابعتها لنا وإحنا ننشرها';
+    if (payload.length > 400000) {
+      payload = JSON.stringify({
+        updatedAt: when,
+        items: state.items.map(function (m) {
+          var o = {};
+          for (var k in m) o[k] = m[k];
+          o.image = '';
+          return o;
+        })
+      }, null, 2);
+      msg = 'القائمة اتنسخت من غير الصور (الملف كبير) — الصور في النسخة الاحتياطية';
+    }
+    copyText(payload, msg);
   });
 
   /* ---------- boot ---------- */

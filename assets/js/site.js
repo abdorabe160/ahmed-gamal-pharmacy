@@ -15,7 +15,7 @@
   function stockText(m, st) {
     if (st === 'out') return 'خلص من المخزن';
     if (st === 'low') return 'باقي ' + AGM.num(m.stock) + ' علبة';
-    return 'متوفر: ' + AGM.num(m.stock) + ' علبة';
+    return 'متوفر ' + AGM.num(m.stock) + ' علبة';
   }
 
   function matches(m) {
@@ -27,17 +27,24 @@
 
   function card(m) {
     var st = AGM.status(m);
+    var priceNum = AGM.money(m.price).replace(' ج.م', '');
     var el = document.createElement('button');
     el.type = 'button';
     el.className = 'card';
     el.innerHTML =
-      '<div class="card-top"><h3>' + AGM.esc(m.name) +
-      (m.sample ? ' <span class="badge low" style="font-size:10px;vertical-align:middle">تجريبي</span>' : '') + '</h3>' +
-      '<span class="badge ' + st + '">' + LABELS[st] + '</span></div>' +
-      '<p class="sub">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ')) + '</p>' +
-      '<p class="uses">' + AGM.esc(m.uses || '') + '</p>' +
-      '<div class="card-bottom"><span class="price">' + AGM.money(m.price) + '</span>' +
-      '<span class="stock">' + AGM.esc(stockText(m, st)) + '</span></div>';
+      '<div class="thumb" style="' + ART.style(m.form) + '">' + ART.inner(m) +
+        '<span class="badge ' + st + '">' + LABELS[st] + '</span>' +
+        (m.sample ? '<span class="tag">تجريبي</span>' : '') +
+      '</div>' +
+      '<div class="body">' +
+        '<h3>' + AGM.esc(m.name) + '</h3>' +
+        '<p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ')) + '</p>' +
+        '<p class="uses">' + AGM.esc(m.uses || '') + '</p>' +
+        '<div class="foot">' +
+          '<span class="price">' + AGM.esc(priceNum) + ' <small>ج.م</small></span>' +
+          '<span class="stockline"><i class="dot ' + st + '"></i>' + AGM.esc(stockText(m, st)) + '</span>' +
+        '</div>' +
+      '</div>';
     el.addEventListener('click', function () { openModal(m); });
     return el;
   }
@@ -69,6 +76,11 @@
 
   function openModal(m) {
     var st = AGM.status(m);
+    var imgEl = document.getElementById('m-img');
+    if (imgEl) {
+      imgEl.setAttribute('style', ART.style(m.form));
+      imgEl.innerHTML = ART.inner(m);
+    }
     document.getElementById('m-title').textContent = m.name;
     document.getElementById('m-sub').textContent = [m.scientific, m.form, m.company].filter(Boolean).join(' · ');
     document.getElementById('m-badges').innerHTML =
