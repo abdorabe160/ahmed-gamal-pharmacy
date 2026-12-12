@@ -356,7 +356,7 @@
    "uses": "أعراض البرد والإنفلونزا",
    "barcode": "",
    "sample": true,
-   "demo": "p01"
+   "demo": "p25"
   },
   {
    "id": "s026",
@@ -370,7 +370,7 @@
    "uses": "مسكن وخافض حرارة",
    "barcode": "",
    "sample": true,
-   "demo": "p02"
+   "demo": "p01"
   },
   {
    "id": "s027",
@@ -384,7 +384,7 @@
    "uses": "سيولة الدم ووقاية القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p03"
+   "demo": "p02"
   },
   {
    "id": "s028",
@@ -398,7 +398,7 @@
    "uses": "منع تجلط الدم بعد القسطرة",
    "barcode": "",
    "sample": true,
-   "demo": "p04"
+   "demo": "p03"
   },
   {
    "id": "s029",
@@ -412,7 +412,7 @@
    "uses": "ضغط الدم وتنظيم ضربات القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p05"
+   "demo": "p04"
   },
   {
    "id": "s030",
@@ -426,7 +426,7 @@
    "uses": "ارتفاع ضغط الدم",
    "barcode": "",
    "sample": true,
-   "demo": "p06"
+   "demo": "p05"
   },
   {
    "id": "s031",
@@ -440,7 +440,7 @@
    "uses": "سكر الدم في النوع الثاني",
    "barcode": "",
    "sample": true,
-   "demo": "p07"
+   "demo": "p06"
   },
   {
    "id": "s032",
@@ -454,7 +454,7 @@
    "uses": "سكر الدم في النوع الثاني",
    "barcode": "",
    "sample": true,
-   "demo": "p08"
+   "demo": "p07"
   },
   {
    "id": "s033",
@@ -468,7 +468,7 @@
    "uses": "سكر الدم في النوع الثاني",
    "barcode": "",
    "sample": true,
-   "demo": "p09"
+   "demo": "p08"
   },
   {
    "id": "s034",
@@ -482,7 +482,7 @@
    "uses": "خفض الكوليسترول",
    "barcode": "",
    "sample": true,
-   "demo": "p10"
+   "demo": "p09"
   },
   {
    "id": "s035",
@@ -496,7 +496,7 @@
    "uses": "خفض الكوليسترول",
    "barcode": "",
    "sample": true,
-   "demo": "p11"
+   "demo": "p10"
   },
   {
    "id": "s036",
@@ -510,7 +510,7 @@
    "uses": "أعصاب وألم الأعصاب الطرفية",
    "barcode": "",
    "sample": true,
-   "demo": "p12"
+   "demo": "p11"
   },
   {
    "id": "s037",
@@ -524,7 +524,7 @@
    "uses": "مكمل غذائي عام",
    "barcode": "",
    "sample": true,
-   "demo": "p13"
+   "demo": "p12"
   },
   {
    "id": "s038",
@@ -538,7 +538,7 @@
    "uses": "أنيميا نقص الحديد",
    "barcode": "",
    "sample": true,
-   "demo": "p14"
+   "demo": "p13"
   },
   {
    "id": "s039",
@@ -552,7 +552,7 @@
    "uses": "تقوية العظام",
    "barcode": "",
    "sample": true,
-   "demo": "p15"
+   "demo": "p14"
   },
   {
    "id": "s040",
@@ -566,7 +566,7 @@
    "uses": "دعم المناعة",
    "barcode": "",
    "sample": true,
-   "demo": "p16"
+   "demo": "p15"
   },
   {
    "id": "s041",
@@ -580,7 +580,7 @@
    "uses": "مسكن للآلام والالتهاب",
    "barcode": "",
    "sample": true,
-   "demo": "p17"
+   "demo": "p16"
   },
   {
    "id": "s042",
@@ -594,7 +594,7 @@
    "uses": "خافض حرارة ومسكن",
    "barcode": "",
    "sample": true,
-   "demo": "p18"
+   "demo": "p17"
   },
   {
    "id": "s043",
@@ -608,7 +608,7 @@
    "uses": "ضغط الدم ورجفة القلق",
    "barcode": "",
    "sample": true,
-   "demo": "p19"
+   "demo": "p18"
   },
   {
    "id": "s044",
@@ -622,7 +622,7 @@
    "uses": "مدر للبول وتورم الساقين",
    "barcode": "",
    "sample": true,
-   "demo": "p20"
+   "demo": "p19"
   },
   {
    "id": "s045",
@@ -636,7 +636,7 @@
    "uses": "القلق والاكتئاب",
    "barcode": "",
    "sample": true,
-   "demo": "p21"
+   "demo": "p20"
   },
   {
    "id": "s046",
@@ -650,7 +650,7 @@
    "uses": "دهون صحية وصحة القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p25"
+   "demo": "p26"
   },
   {
    "id": "s047",
@@ -664,7 +664,7 @@
    "uses": "نقص فيتامين د",
    "barcode": "",
    "sample": true,
-   "demo": "p26"
+   "demo": "p27"
   },
   {
    "id": "s048",
@@ -678,7 +678,7 @@
    "uses": "مضاد أكسدة",
    "barcode": "",
    "sample": true,
-   "demo": "p27"
+   "demo": "p28"
   },
   {
    "id": "s049",
@@ -692,7 +692,7 @@
    "uses": "صحة القلب والمفاصل",
    "barcode": "",
    "sample": true,
-   "demo": "p40"
+   "demo": "p37"
   },
   {
    "id": "s050",
@@ -706,7 +706,7 @@
    "uses": "تحسين الدورة الدموية والذاكرة",
    "barcode": "",
    "sample": true,
-   "demo": "p28"
+   "demo": "p29"
   },
   {
    "id": "s051",
@@ -720,7 +720,7 @@
    "uses": "نمو ومخ للأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p29"
+   "demo": "p30"
   },
   {
    "id": "s052",
@@ -734,7 +734,7 @@
    "uses": "حموضة وقرحة المعدة",
    "barcode": "",
    "sample": true,
-   "demo": "p30"
+   "demo": "p31"
   },
   {
    "id": "s053",
@@ -748,7 +748,7 @@
    "uses": "ارتجاع وحموضة",
    "barcode": "",
    "sample": true,
-   "demo": "p31"
+   "demo": "p32"
   },
   {
    "id": "s054",
@@ -762,7 +762,7 @@
    "uses": "حموضة المعدة",
    "barcode": "",
    "sample": true,
-   "demo": "p32"
+   "demo": "p33"
   },
   {
    "id": "s055",
@@ -776,7 +776,7 @@
    "uses": "الكوليسترول وصحة القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p41"
+   "demo": "p38"
   },
   {
    "id": "s056",
@@ -790,7 +790,7 @@
    "uses": "مضاد حيوي",
    "barcode": "",
    "sample": true,
-   "demo": "p33"
+   "demo": "p34"
   },
   {
    "id": "s057",
@@ -804,7 +804,7 @@
    "uses": "مضاد حيوي للجلد والصدر",
    "barcode": "",
    "sample": true,
-   "demo": "p34"
+   "demo": "p35"
   },
   {
    "id": "s058",
@@ -818,7 +818,7 @@
    "uses": "مضاد حيوي",
    "barcode": "",
    "sample": true,
-   "demo": "p35"
+   "demo": "p36"
   },
   {
    "id": "s059",
@@ -832,7 +832,7 @@
    "uses": "التهابات الجلد والأسنان",
    "barcode": "",
    "sample": true,
-   "demo": "p36"
+   "demo": "p41"
   },
   {
    "id": "s060",
@@ -846,7 +846,7 @@
    "uses": "صحة القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p42"
+   "demo": "p39"
   },
   {
    "id": "s061",
@@ -860,7 +860,7 @@
    "uses": "أعصاب وطاقة",
    "barcode": "",
    "sample": true,
-   "demo": "p37"
+   "demo": "p42"
   },
   {
    "id": "s062",
@@ -874,7 +874,7 @@
    "uses": "الشعر والأظافر",
    "barcode": "",
    "sample": true,
-   "demo": "p38"
+   "demo": "p43"
   },
   {
    "id": "s063",
@@ -888,7 +888,7 @@
    "uses": "المناعة",
    "barcode": "",
    "sample": true,
-   "demo": "p39"
+   "demo": "p40"
   },
   {
    "id": "s064",
@@ -902,7 +902,7 @@
    "uses": "العظام والعضلات",
    "barcode": "",
    "sample": true,
-   "demo": "p47"
+   "demo": "p26"
   },
   {
    "id": "s065",
@@ -916,7 +916,7 @@
    "uses": "الدهون الثلاثية",
    "barcode": "",
    "sample": true,
-   "demo": "p43"
+   "demo": "p37"
   },
   {
    "id": "s066",
@@ -930,7 +930,7 @@
    "uses": "تنشيط عام",
    "barcode": "",
    "sample": true,
-   "demo": "p48"
+   "demo": "p27"
   },
   {
    "id": "s067",
@@ -944,7 +944,7 @@
    "uses": "مضاد التهاب طبيعي",
    "barcode": "",
    "sample": true,
-   "demo": "p49"
+   "demo": "p28"
   },
   {
    "id": "s068",
@@ -958,7 +958,7 @@
    "uses": "البشرة والمفاصل",
    "barcode": "",
    "sample": true,
-   "demo": "p44"
+   "demo": "p29"
   },
   {
    "id": "s069",
@@ -972,7 +972,7 @@
    "uses": "صحة القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p45"
+   "demo": "p30"
   },
   {
    "id": "s070",
@@ -986,7 +986,7 @@
    "uses": "نقص الفوليك والحمل",
    "barcode": "",
    "sample": true,
-   "demo": "p46"
+   "demo": "p31"
   },
   {
    "id": "s071",
@@ -1000,7 +1000,7 @@
    "uses": "فيتامين د اليومي",
    "barcode": "",
    "sample": true,
-   "demo": "p40"
+   "demo": "p38"
   },
   {
    "id": "s072",
@@ -1014,7 +1014,7 @@
    "uses": "نمو الأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p25"
+   "demo": "p32"
   },
   {
    "id": "s073",
@@ -1028,7 +1028,7 @@
    "uses": "توازن بكتيريا الأمعاء",
    "barcode": "",
    "sample": true,
-   "demo": "p26"
+   "demo": "p33"
   },
   {
    "id": "s074",
@@ -1042,7 +1042,7 @@
    "uses": "مضاد أكسدة",
    "barcode": "",
    "sample": true,
-   "demo": "p27"
+   "demo": "p34"
   },
   {
    "id": "s075",
@@ -1056,7 +1056,7 @@
    "uses": "صحة القلب والمخ",
    "barcode": "",
    "sample": true,
-   "demo": "p41"
+   "demo": "p39"
   },
   {
    "id": "s076",
@@ -1070,7 +1070,7 @@
    "uses": "خافض حرارة ومسكن للأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p50"
+   "demo": "p44"
   },
   {
    "id": "s077",
@@ -1084,7 +1084,7 @@
    "uses": "خافض حرارة للأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p51"
+   "demo": "p45"
   },
   {
    "id": "s078",
@@ -1098,7 +1098,7 @@
    "uses": "مضاد حيوي للأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p52"
+   "demo": "p46"
   },
   {
    "id": "s079",
@@ -1112,7 +1112,7 @@
    "uses": "مضاد حيوي للصدر",
    "barcode": "",
    "sample": true,
-   "demo": "p53"
+   "demo": "p47"
   },
   {
    "id": "s080",
@@ -1126,7 +1126,7 @@
    "uses": "حساسية الأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p50"
+   "demo": "p44"
   },
   {
    "id": "s081",
@@ -1140,7 +1140,7 @@
    "uses": "حساسية وحكة",
    "barcode": "",
    "sample": true,
-   "demo": "p51"
+   "demo": "p45"
   },
   {
    "id": "s082",
@@ -1154,7 +1154,7 @@
    "uses": "كحة وصفير بالصدر",
    "barcode": "",
    "sample": true,
-   "demo": "p52"
+   "demo": "p46"
   },
   {
    "id": "s083",
@@ -1168,7 +1168,7 @@
    "uses": "كحة وبلغم",
    "barcode": "",
    "sample": true,
-   "demo": "p53"
+   "demo": "p47"
   },
   {
    "id": "s084",
@@ -1182,7 +1182,7 @@
    "uses": "التهاب العين البكتيري",
    "barcode": "",
    "sample": true,
-   "demo": "p54"
+   "demo": "p48"
   },
   {
    "id": "s085",
@@ -1196,7 +1196,7 @@
    "uses": "التهاب وحساسية العين",
    "barcode": "",
    "sample": true,
-   "demo": "p55"
+   "demo": "p49"
   },
   {
    "id": "s086",
@@ -1210,7 +1210,7 @@
    "uses": "جفاف العين",
    "barcode": "",
    "sample": true,
-   "demo": "p54"
+   "demo": "p48"
   },
   {
    "id": "s087",
@@ -1224,7 +1224,7 @@
    "uses": "احتقان العين",
    "barcode": "",
    "sample": true,
-   "demo": "p55"
+   "demo": "p49"
   },
   {
    "id": "s088",
@@ -1238,7 +1238,7 @@
    "uses": "نوبة الربو وضيق النفس",
    "barcode": "",
    "sample": true,
-   "demo": "p56"
+   "demo": "p50"
   },
   {
    "id": "s089",
@@ -1252,7 +1252,7 @@
    "uses": "ربو مستمر",
    "barcode": "",
    "sample": true,
-   "demo": "p57"
+   "demo": "p51"
   },
   {
    "id": "s090",
@@ -1266,7 +1266,7 @@
    "uses": "انسداد الأنف",
    "barcode": "",
    "sample": true,
-   "demo": "p58"
+   "demo": "p52"
   },
   {
    "id": "s091",
@@ -1280,7 +1280,7 @@
    "uses": "حساسية الأنف",
    "barcode": "",
    "sample": true,
-   "demo": "p56"
+   "demo": "p50"
   },
   {
    "id": "s092",
@@ -1294,7 +1294,7 @@
    "uses": "حساسية الأنف",
    "barcode": "",
    "sample": true,
-   "demo": "p57"
+   "demo": "p51"
   },
   {
    "id": "s093",
@@ -1308,7 +1308,7 @@
    "uses": "حساسية والتهاب الجلد والحكة",
    "barcode": "",
    "sample": true,
-   "demo": "p59"
+   "demo": "p53"
   },
   {
    "id": "s094",
@@ -1322,35 +1322,7 @@
    "uses": "التهابات جلدية بكتيرية",
    "barcode": "",
    "sample": true,
-   "demo": "p60"
-  },
-  {
-   "id": "s095",
-   "name": "كريم كلوتريمازول 20 جم",
-   "scientific": "كلوتريمازول 1%",
-   "form": "كريم",
-   "company": "إيبيكو",
-   "price": 25,
-   "stock": 20,
-   "minStock": 6,
-   "uses": "فطريات الجلد",
-   "barcode": "",
-   "sample": true,
-   "demo": "p59"
-  },
-  {
-   "id": "s096",
-   "name": "كريم مرطب يوريا 10% 50 جم",
-   "scientific": "يوريا 10%",
-   "form": "كريم",
-   "company": "سيديكو",
-   "price": 40,
-   "stock": 12,
-   "minStock": 6,
-   "uses": "جفاف وتشققات الجلد",
-   "barcode": "",
-   "sample": true,
-   "demo": "p60"
+   "demo": "p53"
   }
  ]
 }
