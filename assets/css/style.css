@@ -230,3 +230,6 @@ footer a{color:var(--green);font-weight:700}
 .miss-row h3{font-size:13px;font-weight:800;line-height:1.4}
 .miss-row .meta{font-size:11.5px;color:var(--muted);margin-top:2px}
 .miss-row .mini{margin-inline-start:auto;flex:0 0 auto}
+
+.row-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.row-tags .badge{font-size:10.5px;padding:2px 8px}

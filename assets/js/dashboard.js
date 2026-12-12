@@ -56,10 +56,15 @@
     el.innerHTML =
       '<div class="rthumb" style="' + ART.style(m.form) + '">' + ART.inner(m) + '</div>' +
       '<div class="rmain">' +
-        '<div class="row-top"><div><h3>' + AGM.esc(m.name) +
-        (m.sample ? ' <span class="badge low" style="font-size:10.5px;vertical-align:middle">تجريبي</span>' : '') +
-        (AGM.hasPhoto(m) ? '' : ' <span class="badge nophoto" style="font-size:10.5px;vertical-align:middle">محتاج صورة</span>') +
-        '</h3><p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ') || '—') + '</p></div>' +
+        '<div class="row-top"><div><h3>' + AGM.esc(m.name) + '</h3>' +
+        '<p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ') || '—') + '</p>' +
+        ((m.sample || !AGM.hasPhoto(m))
+          ? '<div class="row-tags">' +
+            (m.sample ? '<span class="badge low">تجريبي</span>' : '') +
+            (AGM.hasPhoto(m) ? '' : '<span class="badge nophoto">محتاج صورة</span>') +
+            '</div>'
+          : '') +
+        '</div>' +
         '<span class="badge ' + st + '">' + LAB[st] + '</span></div>' +
         '<div class="row-bottom"><div class="nums">' +
         '<span>السعر <b>' + AGM.money(m.price) + '</b></span>' +
