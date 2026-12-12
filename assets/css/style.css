@@ -53,8 +53,7 @@ button{font-family:inherit}
 .searchbox .ico{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.5}
 
 /* chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .chip .n{opacity:.75;font-weight:700;margin-inline-start:4px}
