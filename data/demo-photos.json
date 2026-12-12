@@ -1068,6 +1068,20 @@
    "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية. (مقصورة على فوهة البخاخ والرقبة، مع تعديل إضاءة لصورة أصلها ناقصة النور)",
    "depicts": "nasal_spray",
    "depictsAr": "بخاخ أنف"
+  },
+  "p77": {
+   "file": "assets/img/demo/p77.jpg",
+   "thumb": "assets/img/demo/t/p77.jpg",
+   "form": "بخاخ",
+   "presentation": "",
+   "title": "Free Asthma Inhaler image",
+   "author": "rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/5927094/photo-image-public-domain-blue-free",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية.",
+   "depicts": "inhaler",
+   "depictsAr": "بخاخ ربو (إنهيلر)"
   }
  }
 }

@@ -73,3 +73,4 @@
 | `assets/img/demo/p76.jpg` | بخاخ أنف | بخاخ | Nasal spray | nasal spray (Commons uploader) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Nasal_spray.jpg |
 
 > `p76.jpg`: مقصوصة على فوهة البخاخ والرقبة، مع تعديل إضاءة (الصورة الأصلية ناقصة النور). التعديل على نسخة المشروع، والأصل على كومنز.
+| `assets/img/demo/p77.jpg` | بخاخ ربو (إنهيلر) | بخاخ | Free Asthma Inhaler image | rawpixel | CC0 1.0 | https://www.rawpixel.com/image/5927094/photo-image-public-domain-blue-free |
