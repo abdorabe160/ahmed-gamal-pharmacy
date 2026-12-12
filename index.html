@@ -37,7 +37,9 @@
   <div class="searchbox with-scan">
     <input id="search" type="search" inputmode="search" placeholder="دوّر على دواء بالاسم أو الفايدة…" autocomplete="off">
     <span class="ico" aria-hidden="true">🔍</span>
-    <button class="scanbtn" id="scanBtn" type="button" aria-label="ابحث بصورة الدواء أو الباركود">📷</button>
+    <button class="scanbtn" id="scanBtn" type="button" aria-label="امسح الباركود بالكاميرا" title="امسح الباركود بالكاميرا">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2" y="4" width="1.6" height="16"/><rect x="5" y="4" width="1" height="16"/><rect x="7.6" y="4" width="2.4" height="16"/><rect x="11.6" y="4" width="1" height="16"/><rect x="14" y="4" width="2" height="16"/><rect x="17.6" y="4" width="1" height="16"/><rect x="20.2" y="4" width="1.8" height="16"/></g></svg>
+    </button>
   </div>
 
   <div class="chips" id="chips" role="group" aria-label="تصفية حسب التوفر">
@@ -78,16 +80,17 @@
 <div class="modal" id="scanModal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sc-title">
     <div class="sheet-head">
-      <h2 id="sc-title">ابحث بصورة الدواء</h2>
+      <h2 id="sc-title">امسح الباركود</h2>
       <button class="x" type="button" id="sc-close" aria-label="إغلاق">✕</button>
     </div>
-    <p class="hint" id="sc-hint">قرّب الكاميرا على الباركود أو على علبة الدواء. الصورة بتتحلل على الموبايل ومش بتتبعت لأي مكان.</p>
+    <p class="hint" id="sc-hint">قرّب الكاميرا على الباركود وهو بيدوّر لوحده. لو مش عارف تقرا الباركود، تقدر تصوّر العلبة — بس المطابقة بالشكل مش مضمونة. الصورة بتتحلل على الموبايل ومش بتتبعت لأي مكان.</p>
     <div class="camwrap" id="sc-camwrap" hidden><video id="sc-video" playsinline muted></video></div>
     <div class="actions">
-      <button class="btn btn-primary" id="sc-shot" type="button">دوّر بصورة الشكل</button>
-      <button class="btn" id="sc-file" type="button">ارفع صورة من الجهاز</button>
-      <button class="btn" id="sc-stop" type="button">اقفل الكاميرا</button>
+      <button class="btn btn-primary" id="sc-stop" type="button">اقفل الكاميرا</button>
+      <button class="btn small" id="sc-shot" type="button">صوّر العلبة (مش أكيد)</button>
+      <button class="btn small" id="sc-file" type="button">ارفع صورة</button>
     </div>
+    <p class="hint" style="margin:8px 0 0">المسح بالباركود هو الطريقة المضمونة. تصوير العلبة بيدوّر على الشكل بس، وبيحتاج تراجع الاسم بنفسك.</p>
     <input type="file" id="sc-fileinput" accept="image/*" style="display:none">
     <div id="sc-results"></div>
   </div>

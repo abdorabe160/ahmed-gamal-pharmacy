@@ -214,3 +214,6 @@ footer a{color:var(--green);font-weight:700}
 .bulk-item .bfile{font-size:11.5px;color:var(--muted);margin-bottom:5px;word-break:break-all}
 .bulk-item select{width:100%;padding:8px 9px;border-radius:9px;border:1px solid var(--line);
   font-family:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.scanbtn svg{width:20px;height:20px;color:var(--green);display:block}
+.scanbtn{background:#eaf7f1;border-color:#bfe3d4}
+.scanbtn:hover{background:#ddf1e8}
