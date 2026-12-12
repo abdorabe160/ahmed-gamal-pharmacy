@@ -13,6 +13,8 @@
   function statusOrder(m) { return ({ out: 0, low: 1, ok: 2 })[AGM.status(m)]; }
 
   function inView(m) {
+    if (view === 'photo') return AGM.hasPhoto(m);
+    if (view === 'nophoto') return !AGM.hasPhoto(m);
     var st = AGM.status(m);
     if (view === 'all') return true;
     if (view === 'need') return st !== 'ok';
@@ -27,11 +29,12 @@
   }
 
   function counts() {
-    var c = { all: state.items.length, ok: 0, low: 0, out: 0, need: 0 };
+    var c = { all: state.items.length, ok: 0, low: 0, out: 0, need: 0, photo: 0, nophoto: 0 };
     state.items.forEach(function (m) {
       var st = AGM.status(m);
       c[st]++;
       if (st !== 'ok') c.need++;
+      if (AGM.hasPhoto(m)) c.photo++; else c.nophoto++;
     });
     return c;
   }
@@ -55,6 +58,7 @@
       '<div class="rmain">' +
         '<div class="row-top"><div><h3>' + AGM.esc(m.name) +
         (m.sample ? ' <span class="badge low" style="font-size:10.5px;vertical-align:middle">تجريبي</span>' : '') +
+        (AGM.hasPhoto(m) ? '' : ' <span class="badge nophoto" style="font-size:10.5px;vertical-align:middle">محتاج صورة</span>') +
         '</h3><p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ') || '—') + '</p></div>' +
         '<span class="badge ' + st + '">' + LAB[st] + '</span></div>' +
         '<div class="row-bottom"><div class="nums">' +
@@ -78,11 +82,16 @@
     $('k-low').textContent = c.low;
     $('k-out').textContent = c.out;
     $('k-need').textContent = c.need;
+    if ($('c-photo')) $('c-photo').textContent = c.photo;
+    if ($('c-nophoto')) $('c-nophoto').textContent = c.nophoto;
 
     $('sampleNotice').hidden = !state.items.some(function (m) { return !!m.sample; });
     $('updated').textContent = state.updatedAt ? 'آخر تحديث: ' + AGM.dateAr(state.updatedAt) : 'إدارة المخزون والأسعار';
 
     Array.prototype.forEach.call(document.querySelectorAll('.kpi'), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#photoChips .chip'), function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.view === view));
     });
 
@@ -94,11 +103,36 @@
     listEl.textContent = '';
     rows.forEach(function (m) { listEl.appendChild(row(m)); });
     emptyEl.hidden = rows.length > 0;
+    renderMissing();
     if (!state.items.length) {
       emptyEl.textContent = 'مفيش أصناف لسه. اضغط «إضافة دواء» أو استورد قائمة من الكمبيوتر.';
     } else {
       emptyEl.textContent = 'مفيش أصناف في القسم ده.';
     }
+  }
+
+  /* ---------- أصناف لسه من غير صورة ---------- */
+  function renderMissing() {
+    var box = $('missList'), sum = $('missSummary');
+    if (!box) return;
+    var miss = state.items.filter(function (m) { return !AGM.hasPhoto(m); });
+    box.textContent = '';
+    if (!state.items.length) { sum.textContent = 'مفيش أصناف لسه.'; return; }
+    if (!miss.length) {
+      sum.textContent = 'كل الأصناف عندها صورة (' + state.items.length + ' صنف).';
+      return;
+    }
+    sum.textContent = miss.length + ' صنف من ' + state.items.length + ' لسه من غير صورة. اضغط «زوّد صورة» وتختار الصورة من جهازك.';
+    miss.forEach(function (m) {
+      var el = document.createElement('div');
+      el.className = 'miss-row';
+      el.innerHTML =
+        '<div class="rthumb" style="' + ART.style(m.form) + '">' + ART.inner(m) + '</div>' +
+        '<div class="rmain"><h3>' + AGM.esc(m.name) + '</h3>' +
+        '<p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ') || '—') + '</p></div>' +
+        '<button class="mini" type="button" data-miss="' + m.id + '">زوّد صورة</button>';
+      box.appendChild(el);
+    });
   }
 
   function byId(id) {
@@ -127,6 +161,26 @@
   document.querySelectorAll('.kpi').forEach(function (b) {
     b.addEventListener('click', function () { view = b.dataset.view; render(); });
   });
+
+  var missBox = $('missList');
+  if (missBox) {
+    missBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-miss]');
+      if (!b) return;
+      var m = byId(b.dataset.miss);
+      if (m) openForm(m);
+    });
+  }
+
+  var photoChips = $('photoChips');
+  if (photoChips) {
+    photoChips.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      view = view === b.dataset.view ? 'all' : b.dataset.view;
+      render();
+    });
+  }
 
   searchEl.addEventListener('input', function () { q = AGM.norm(searchEl.value); render(); });
 
@@ -765,6 +819,7 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (p) { published = p; })
     .catch(function () {})
+    .then(function () { return AGM.loadDemo(); })
     .then(function () { return AGM.load(); })
     .then(function (s) {
       state = s;

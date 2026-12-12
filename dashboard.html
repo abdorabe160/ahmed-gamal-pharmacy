@@ -52,8 +52,19 @@
     </div>
   </section>
 
+  <div class="chips" id="photoChips" role="group" aria-label="تصفية حسب الصورة">
+    <button class="chip" type="button" data-view="photo" aria-pressed="false">فيه صورة <span class="n" id="c-photo"></span></button>
+    <button class="chip" type="button" data-view="nophoto" aria-pressed="false">من غير صورة <span class="n" id="c-nophoto"></span></button>
+  </div>
+
   <div id="list" class="rows" style="margin-top:12px"></div>
   <div class="empty" id="empty" hidden>مفيش أصناف في القسم ده.</div>
+
+  <section class="panel">
+    <h2>أصناف محتاجة صورة</h2>
+    <p class="hint" id="missSummary">…</p>
+    <div class="miss-list" id="missList"></div>
+  </section>
 
   <section class="panel">
     <h2>صور المنتجات</h2>

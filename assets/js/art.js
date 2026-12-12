@@ -131,8 +131,9 @@ window.ART = (function () {
   }
 
   function inner(m) {
-    if (m && m.image) {
-      return '<img src="' + String(m.image).replace(/"/g, '&quot;') + '" alt="">';
+    var src = (window.AGM && AGM.photoSrc) ? AGM.photoSrc(m) : ((m && m.image) || '');
+    if (src) {
+      return '<img src="' + String(src).replace(/"/g, '&quot;') + '" alt="" loading="lazy">';
     }
     return svg(m ? m.form : '');
   }

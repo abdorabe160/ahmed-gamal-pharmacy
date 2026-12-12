@@ -60,6 +60,7 @@ window.AGM = (function () {
         uses: m.uses || '',
         barcode: m.barcode || '',
         image: typeof m.image === 'string' ? m.image : '',
+        demo: typeof m.demo === 'string' ? m.demo : '',
         hash: typeof m.hash === 'string' ? m.hash : '',
         hashc: typeof m.hashc === 'string' ? m.hashc : '',
         sig: typeof m.sig === 'string' ? m.sig : '',
@@ -94,6 +95,34 @@ window.AGM = (function () {
   }
 
   function clearLocal() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  /* ---------- الصور التوضيحية (assets/img/demo + data/demo-photos.json) ---------- */
+  var demoMap = null, demoReq = null;
+
+  function loadDemo() {
+    if (demoReq) return demoReq;
+    demoReq = fetch('data/demo-photos.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (doc) { demoMap = (doc && doc.photos) || {}; return demoMap; })
+      .catch(function () { demoMap = {}; return demoMap; });
+    return demoReq;
+  }
+
+  function demoInfo(m) {
+    if (!m || !m.demo || !demoMap) return null;
+    return demoMap[m.demo] || null;
+  }
+
+  /* صورة صاحب الصيدلية بتغلب الصورة التوضيحية */
+  function photoSrc(m) {
+    if (!m) return '';
+    if (m.image) return m.image;
+    var info = demoInfo(m);
+    return info && info.file ? info.file : '';
+  }
+
+  function hasPhoto(m) { return !!photoSrc(m); }
+  function isDemo(m) { return !!(m && !m.image && demoInfo(m)); }
 
   function load() {
     var local = loadLocal();
@@ -138,6 +167,7 @@ window.AGM = (function () {
   return {
     KEY: KEY, num: num, norm: norm, money: money, status: status, needQty: needQty,
     uid: uid, clean: clean, load: load, loadLocal: loadLocal, saveLocal: saveLocal,
+    loadDemo: loadDemo, demoInfo: demoInfo, photoSrc: photoSrc, hasPhoto: hasPhoto, isDemo: isDemo,
     clearLocal: clearLocal, dateAr: dateAr, esc: esc, toast: toast
   };
 })();

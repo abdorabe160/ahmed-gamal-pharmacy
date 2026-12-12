@@ -1,0 +1,128 @@
+{
+ "about": "صور توضيحية للأشكال الدوائية تتحط مكان الرسم لما الصنف مالوش صورة من صاحب الصيدلية. الصور منسوخة جوه المستودع (assets/img/demo) ومش مربوطة بسيرفر بره.",
+ "licence": "كل الصور بترخيص CC0 1.0 (ملكية عامة، مش محتاجة ذكر اسم المصور، وإحنا كاتبين المصدر برضه).",
+ "sources": "لينك الصورة الأصلية واسم صاحبها وترخيصها مكتوبين تحت كل صورة.",
+ "updated": "2026-12-12",
+ "photos": {
+  "tab-blister": {
+   "file": "assets/img/demo/tab-blister.jpg",
+   "form": "أقراص",
+   "title": "Pills & drugs, healthcare photo",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/6034324/photo-image-public-domain-covid-doctor",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "tab-white": {
+   "file": "assets/img/demo/tab-white.jpg",
+   "form": "أقراص",
+   "title": "Free white tablet pills image",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/5924776/photo-image-background-public-domain-medicine",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "tab-grey": {
+   "file": "assets/img/demo/tab-grey.jpg",
+   "form": "أقراص",
+   "title": "Medications",
+   "author": "freestocks.org",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.flickr.com/photos/135396164@N05/29010501896",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "tab-leaf": {
+   "file": "assets/img/demo/tab-leaf.jpg",
+   "form": "أقراص",
+   "title": "Free medicine background",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/5903465/photo-image-background-public-domain-medicine",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "tab-loose": {
+   "file": "assets/img/demo/tab-loose.jpg",
+   "form": "أقراص",
+   "title": "Scattered pills",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/5903663/scattered-pills-free-public-domain-cc0-photo",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "cap-blister": {
+   "file": "assets/img/demo/cap-blister.jpg",
+   "form": "كبسولات",
+   "title": "Pills & drugs, healthcare photo",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/6017444/photo-image-public-domain-covid-doctor",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "cap-color": {
+   "file": "assets/img/demo/cap-color.jpg",
+   "form": "كبسولات",
+   "title": "Medicine drugs capsules",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/5969768/medicine-drugs-capsules",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "cap-softgel": {
+   "file": "assets/img/demo/cap-softgel.jpg",
+   "form": "كبسولات",
+   "title": "Pills capsules",
+   "author": "Michal Jarmoluk (StockSnap)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://stocksnap.io/photo/pills-capsules-KB4HNNXYGX",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "syr-bottle": {
+   "file": "assets/img/demo/syr-bottle.jpg",
+   "form": "شراب",
+   "title": "Free medicine photo (amber syrup bottle)",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/5940786/free-public-domain-cc0-photo",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "drp": {
+   "file": "assets/img/demo/drp.jpg",
+   "form": "قطرة",
+   "title": "Dropper bottle, blank retro label",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/11515770/dropper-bottle-blank-retro-label",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "drp-three": {
+   "file": "assets/img/demo/drp-three.jpg",
+   "form": "قطرة",
+   "title": "Three bottles, blank label",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/11515788/bottles-beard-oil-blank-label",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  },
+  "inh": {
+   "file": "assets/img/demo/inh.jpg",
+   "form": "بخاخ",
+   "title": "Free asthma inhaler image",
+   "author": "Rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/5927094/photo-image-public-domain-blue",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+  }
+ }
+}

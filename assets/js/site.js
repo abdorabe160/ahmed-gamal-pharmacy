@@ -19,7 +19,8 @@
   }
 
   function matches(m) {
-    if (filter !== 'all' && AGM.status(m) !== filter) return false;
+    if (filter === 'photo') { if (!AGM.hasPhoto(m)) return false; }
+    else if (filter !== 'all' && AGM.status(m) !== filter) return false;
     if (!q) return true;
     var hay = AGM.norm([m.name, m.scientific, m.uses, m.company, m.form].join(' '));
     if (hay.indexOf(q) === -1 && String(m.barcode || '').indexOf(q.replace(/\s/g, '')) !== -1 && q.replace(/\s/g, '')) return true;
@@ -36,6 +37,7 @@
       '<div class="thumb" style="' + ART.style(m.form) + '">' + ART.inner(m) +
         '<span class="badge ' + st + '">' + LABELS[st] + '</span>' +
         (m.sample ? '<span class="tag">تجريبي</span>' : '') +
+        (AGM.isDemo(m) ? '<span class="tag demo">صورة توضيحية</span>' : '') +
       '</div>' +
       '<div class="body">' +
         '<h3>' + AGM.esc(m.name) + '</h3>' +
@@ -51,8 +53,11 @@
   }
 
   function counts() {
-    var c = { all: state.items.length, ok: 0, low: 0, out: 0 };
-    state.items.forEach(function (m) { c[AGM.status(m)]++; });
+    var c = { all: state.items.length, ok: 0, low: 0, out: 0, photo: 0 };
+    state.items.forEach(function (m) {
+      c[AGM.status(m)]++;
+      if (AGM.hasPhoto(m)) c.photo++;
+    });
     return c;
   }
 
@@ -62,6 +67,7 @@
     document.getElementById('n-ok').textContent = c.ok;
     document.getElementById('n-low').textContent = c.low;
     document.getElementById('n-out').textContent = c.out;
+    document.getElementById('n-photo').textContent = c.photo;
 
     var list = state.items.filter(matches).sort(function (a, b) {
       var order = { out: 0, low: 1, ok: 2 };
@@ -72,6 +78,9 @@
     grid.textContent = '';
     list.forEach(function (m) { grid.appendChild(card(m)); });
     empty.hidden = list.length > 0;
+    empty.textContent = filter === 'photo'
+      ? 'مفيش أصناف عليها صور لسه. الأصناف اللي من غير صورة بتظهر برسمة الشكل.'
+      : 'مفيش دواء بالاسم ده. جرّب اسم تاني أو امسح البحث.';
     countEl.textContent = list.length + ' صنف' + (list.length !== state.items.length ? ' من ' + state.items.length : '');
   }
 
@@ -81,6 +90,18 @@
     if (imgEl) {
       imgEl.setAttribute('style', ART.style(m.form));
       imgEl.innerHTML = ART.inner(m);
+    }
+    var credit = document.getElementById('m-credit');
+    if (credit) {
+      var info = AGM.demoInfo(m);
+      if (AGM.isDemo(m) && info) {
+        credit.textContent = 'الصورة دي توضيحية للشكل، مش علبة الصنف. ' +
+          (info.title || '') + ' — ' + (info.author || '') + ' · ' + (info.licence || '');
+        credit.hidden = false;
+      } else {
+        credit.textContent = '';
+        credit.hidden = true;
+      }
     }
     document.getElementById('m-title').textContent = m.name;
     document.getElementById('m-sub').textContent = [m.scientific, m.form, m.company].filter(Boolean).join(' · ');
@@ -313,7 +334,8 @@
     }).catch(function () { scHint.textContent = 'الملف ده مش صورة.'; });
   });
 
-  AGM.load().then(function (s) {
+  Promise.all([AGM.load(), AGM.loadDemo()]).then(function (all) {
+    var s = all[0];
     state = s;
     notice.hidden = !state.sample;
     if (state.updatedAt) updated.textContent = 'آخر تحديث للبيانات: ' + AGM.dateAr(state.updatedAt);
