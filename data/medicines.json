@@ -34,7 +34,7 @@
    "uses": "مسكن للآلام المتوسطة وخافض للحرارة",
    "barcode": "",
    "sample": true,
-   "demo": "p02"
+   "demo": "p03"
   },
   {
    "id": "s003",
@@ -48,7 +48,7 @@
    "uses": "مسكن لآلام المفاصل والعضلات",
    "barcode": "",
    "sample": true,
-   "demo": "p03"
+   "demo": "p05"
   },
   {
    "id": "s004",
@@ -62,7 +62,7 @@
    "uses": "آلام الظهر والالتهابات",
    "barcode": "",
    "sample": true,
-   "demo": "p04"
+   "demo": "p07"
   },
   {
    "id": "s005",
@@ -76,7 +76,7 @@
    "uses": "مسكن وخافض للحرارة",
    "barcode": "",
    "sample": true,
-   "demo": "p05"
+   "demo": "p11"
   },
   {
    "id": "s006",
@@ -90,7 +90,7 @@
    "uses": "آلام الأعصاب والعضلات",
    "barcode": "",
    "sample": true,
-   "demo": "p06"
+   "demo": "p28"
   },
   {
    "id": "s007",
@@ -104,7 +104,7 @@
    "uses": "مضاد حيوي لالتهابات الجهاز التنفسي",
    "barcode": "",
    "sample": true,
-   "demo": "p07"
+   "demo": "p06"
   },
   {
    "id": "s008",
@@ -118,7 +118,7 @@
    "uses": "مضاد حيوي واسع المدى",
    "barcode": "",
    "sample": true,
-   "demo": "p08"
+   "demo": "p10"
   },
   {
    "id": "s009",
@@ -146,7 +146,7 @@
    "uses": "التهابات الأمعاء والطفيليات",
    "barcode": "",
    "sample": true,
-   "demo": "p10"
+   "demo": "p15"
   },
   {
    "id": "s011",
@@ -160,7 +160,7 @@
    "uses": "مضاد حيوي لالتهابات المسالك البولية",
    "barcode": "",
    "sample": true,
-   "demo": "p11"
+   "demo": "p38"
   },
   {
    "id": "s012",
@@ -174,7 +174,7 @@
    "uses": "مضاد حيوي للالتهابات البكتيرية",
    "barcode": "",
    "sample": true,
-   "demo": "p12"
+   "demo": "p40"
   },
   {
    "id": "s013",
@@ -188,7 +188,7 @@
    "uses": "القيء والغثيان والانتفاخ",
    "barcode": "",
    "sample": true,
-   "demo": "p13"
+   "demo": "p16"
   },
   {
    "id": "s014",
@@ -202,7 +202,7 @@
    "uses": "تحسين حركة المعدة والقولون",
    "barcode": "",
    "sample": true,
-   "demo": "p14"
+   "demo": "p20"
   },
   {
    "id": "s015",
@@ -216,7 +216,7 @@
    "uses": "حموضة المعدة والارتجاع",
    "barcode": "",
    "sample": true,
-   "demo": "p15"
+   "demo": "p22"
   },
   {
    "id": "s016",
@@ -230,7 +230,7 @@
    "uses": "حموضة المعدة وحرقان الصدر",
    "barcode": "",
    "sample": true,
-   "demo": "p16"
+   "demo": "p23"
   },
   {
    "id": "s017",
@@ -244,7 +244,7 @@
    "uses": "قرحة المعدة والارتجاع",
    "barcode": "",
    "sample": true,
-   "demo": "p17"
+   "demo": "p24"
   },
   {
    "id": "s018",
@@ -258,7 +258,7 @@
    "uses": "حموضة المعدة",
    "barcode": "",
    "sample": true,
-   "demo": "p18"
+   "demo": "p25"
   },
   {
    "id": "s019",
@@ -272,7 +272,7 @@
    "uses": "حساسية الأنف والجلد",
    "barcode": "",
    "sample": true,
-   "demo": "p19"
+   "demo": "p13"
   },
   {
    "id": "s020",
@@ -286,7 +286,7 @@
    "uses": "حساسية وحكة وعطس",
    "barcode": "",
    "sample": true,
-   "demo": "p20"
+   "demo": "p17"
   },
   {
    "id": "s021",
@@ -300,7 +300,7 @@
    "uses": "حساسية موسمية",
    "barcode": "",
    "sample": true,
-   "demo": "p21"
+   "demo": "p18"
   },
   {
    "id": "s022",
@@ -314,7 +314,7 @@
    "uses": "حساسية وتهدئة الحكة",
    "barcode": "",
    "sample": true,
-   "demo": "p22"
+   "demo": "p19"
   },
   {
    "id": "s023",
@@ -328,7 +328,7 @@
    "uses": "البرد والزكام والصداع",
    "barcode": "",
    "sample": true,
-   "demo": "p23"
+   "demo": "p21"
   },
   {
    "id": "s024",
@@ -342,7 +342,7 @@
    "uses": "احتقان الأنف مع الصداع",
    "barcode": "",
    "sample": true,
-   "demo": "p24"
+   "demo": "p01"
   },
   {
    "id": "s025",
@@ -356,7 +356,7 @@
    "uses": "أعراض البرد والإنفلونزا",
    "barcode": "",
    "sample": true,
-   "demo": "p25"
+   "demo": "p03"
   },
   {
    "id": "s026",
@@ -370,7 +370,7 @@
    "uses": "مسكن وخافض حرارة",
    "barcode": "",
    "sample": true,
-   "demo": "p01"
+   "demo": "p05"
   },
   {
    "id": "s027",
@@ -384,7 +384,7 @@
    "uses": "سيولة الدم ووقاية القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p02"
+   "demo": "p07"
   },
   {
    "id": "s028",
@@ -398,7 +398,7 @@
    "uses": "منع تجلط الدم بعد القسطرة",
    "barcode": "",
    "sample": true,
-   "demo": "p03"
+   "demo": "p11"
   },
   {
    "id": "s029",
@@ -412,7 +412,7 @@
    "uses": "ضغط الدم وتنظيم ضربات القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p04"
+   "demo": "p28"
   },
   {
    "id": "s030",
@@ -426,7 +426,7 @@
    "uses": "ارتفاع ضغط الدم",
    "barcode": "",
    "sample": true,
-   "demo": "p05"
+   "demo": "p06"
   },
   {
    "id": "s031",
@@ -440,7 +440,7 @@
    "uses": "سكر الدم في النوع الثاني",
    "barcode": "",
    "sample": true,
-   "demo": "p06"
+   "demo": "p10"
   },
   {
    "id": "s032",
@@ -454,7 +454,7 @@
    "uses": "سكر الدم في النوع الثاني",
    "barcode": "",
    "sample": true,
-   "demo": "p07"
+   "demo": "p15"
   },
   {
    "id": "s033",
@@ -468,7 +468,7 @@
    "uses": "سكر الدم في النوع الثاني",
    "barcode": "",
    "sample": true,
-   "demo": "p08"
+   "demo": "p16"
   },
   {
    "id": "s034",
@@ -482,7 +482,7 @@
    "uses": "خفض الكوليسترول",
    "barcode": "",
    "sample": true,
-   "demo": "p09"
+   "demo": "p20"
   },
   {
    "id": "s035",
@@ -496,7 +496,7 @@
    "uses": "خفض الكوليسترول",
    "barcode": "",
    "sample": true,
-   "demo": "p10"
+   "demo": "p22"
   },
   {
    "id": "s036",
@@ -510,7 +510,7 @@
    "uses": "أعصاب وألم الأعصاب الطرفية",
    "barcode": "",
    "sample": true,
-   "demo": "p11"
+   "demo": "p23"
   },
   {
    "id": "s037",
@@ -524,7 +524,7 @@
    "uses": "مكمل غذائي عام",
    "barcode": "",
    "sample": true,
-   "demo": "p12"
+   "demo": "p24"
   },
   {
    "id": "s038",
@@ -538,7 +538,7 @@
    "uses": "أنيميا نقص الحديد",
    "barcode": "",
    "sample": true,
-   "demo": "p13"
+   "demo": "p25"
   },
   {
    "id": "s039",
@@ -552,7 +552,7 @@
    "uses": "تقوية العظام",
    "barcode": "",
    "sample": true,
-   "demo": "p14"
+   "demo": "p13"
   },
   {
    "id": "s040",
@@ -566,7 +566,7 @@
    "uses": "دعم المناعة",
    "barcode": "",
    "sample": true,
-   "demo": "p15"
+   "demo": "p17"
   },
   {
    "id": "s041",
@@ -580,7 +580,7 @@
    "uses": "مسكن للآلام والالتهاب",
    "barcode": "",
    "sample": true,
-   "demo": "p16"
+   "demo": "p18"
   },
   {
    "id": "s042",
@@ -594,7 +594,7 @@
    "uses": "خافض حرارة ومسكن",
    "barcode": "",
    "sample": true,
-   "demo": "p17"
+   "demo": "p19"
   },
   {
    "id": "s043",
@@ -608,7 +608,7 @@
    "uses": "ضغط الدم ورجفة القلق",
    "barcode": "",
    "sample": true,
-   "demo": "p18"
+   "demo": "p09"
   },
   {
    "id": "s044",
@@ -622,7 +622,7 @@
    "uses": "مدر للبول وتورم الساقين",
    "barcode": "",
    "sample": true,
-   "demo": "p19"
+   "demo": "p21"
   },
   {
    "id": "s045",
@@ -636,7 +636,7 @@
    "uses": "القلق والاكتئاب",
    "barcode": "",
    "sample": true,
-   "demo": "p20"
+   "demo": "p38"
   },
   {
    "id": "s046",
@@ -650,7 +650,7 @@
    "uses": "دهون صحية وصحة القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p26"
+   "demo": "p41"
   },
   {
    "id": "s047",
@@ -664,7 +664,7 @@
    "uses": "نقص فيتامين د",
    "barcode": "",
    "sample": true,
-   "demo": "p27"
+   "demo": "p42"
   },
   {
    "id": "s048",
@@ -678,7 +678,7 @@
    "uses": "مضاد أكسدة",
    "barcode": "",
    "sample": true,
-   "demo": "p28"
+   "demo": "p43"
   },
   {
    "id": "s049",
@@ -692,7 +692,7 @@
    "uses": "صحة القلب والمفاصل",
    "barcode": "",
    "sample": true,
-   "demo": "p37"
+   "demo": "p57"
   },
   {
    "id": "s050",
@@ -706,7 +706,7 @@
    "uses": "تحسين الدورة الدموية والذاكرة",
    "barcode": "",
    "sample": true,
-   "demo": "p29"
+   "demo": "p26"
   },
   {
    "id": "s051",
@@ -720,7 +720,7 @@
    "uses": "نمو ومخ للأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p30"
+   "demo": "p41"
   },
   {
    "id": "s052",
@@ -734,7 +734,7 @@
    "uses": "حموضة وقرحة المعدة",
    "barcode": "",
    "sample": true,
-   "demo": "p31"
+   "demo": "p27"
   },
   {
    "id": "s053",
@@ -748,7 +748,7 @@
    "uses": "ارتجاع وحموضة",
    "barcode": "",
    "sample": true,
-   "demo": "p32"
+   "demo": "p29"
   },
   {
    "id": "s054",
@@ -762,7 +762,7 @@
    "uses": "حموضة المعدة",
    "barcode": "",
    "sample": true,
-   "demo": "p33"
+   "demo": "p32"
   },
   {
    "id": "s055",
@@ -776,7 +776,7 @@
    "uses": "الكوليسترول وصحة القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p38"
+   "demo": "p57"
   },
   {
    "id": "s056",
@@ -790,7 +790,7 @@
    "uses": "مضاد حيوي",
    "barcode": "",
    "sample": true,
-   "demo": "p34"
+   "demo": "p33"
   },
   {
    "id": "s057",
@@ -804,7 +804,7 @@
    "uses": "مضاد حيوي للجلد والصدر",
    "barcode": "",
    "sample": true,
-   "demo": "p35"
+   "demo": "p34"
   },
   {
    "id": "s058",
@@ -832,7 +832,7 @@
    "uses": "التهابات الجلد والأسنان",
    "barcode": "",
    "sample": true,
-   "demo": "p41"
+   "demo": "p35"
   },
   {
    "id": "s060",
@@ -846,7 +846,7 @@
    "uses": "صحة القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p39"
+   "demo": "p42"
   },
   {
    "id": "s061",
@@ -860,7 +860,7 @@
    "uses": "أعصاب وطاقة",
    "barcode": "",
    "sample": true,
-   "demo": "p42"
+   "demo": "p37"
   },
   {
    "id": "s062",
@@ -874,7 +874,7 @@
    "uses": "الشعر والأظافر",
    "barcode": "",
    "sample": true,
-   "demo": "p43"
+   "demo": "p56"
   },
   {
    "id": "s063",
@@ -888,7 +888,7 @@
    "uses": "المناعة",
    "barcode": "",
    "sample": true,
-   "demo": "p40"
+   "demo": "p26"
   },
   {
    "id": "s064",
@@ -902,7 +902,7 @@
    "uses": "العظام والعضلات",
    "barcode": "",
    "sample": true,
-   "demo": "p26"
+   "demo": "p27"
   },
   {
    "id": "s065",
@@ -916,7 +916,7 @@
    "uses": "الدهون الثلاثية",
    "barcode": "",
    "sample": true,
-   "demo": "p37"
+   "demo": "p43"
   },
   {
    "id": "s066",
@@ -930,7 +930,7 @@
    "uses": "تنشيط عام",
    "barcode": "",
    "sample": true,
-   "demo": "p27"
+   "demo": "p29"
   },
   {
    "id": "s067",
@@ -944,7 +944,7 @@
    "uses": "مضاد التهاب طبيعي",
    "barcode": "",
    "sample": true,
-   "demo": "p28"
+   "demo": "p32"
   },
   {
    "id": "s068",
@@ -958,7 +958,7 @@
    "uses": "البشرة والمفاصل",
    "barcode": "",
    "sample": true,
-   "demo": "p29"
+   "demo": "p33"
   },
   {
    "id": "s069",
@@ -972,7 +972,7 @@
    "uses": "صحة القلب",
    "barcode": "",
    "sample": true,
-   "demo": "p30"
+   "demo": "p41"
   },
   {
    "id": "s070",
@@ -986,7 +986,7 @@
    "uses": "نقص الفوليك والحمل",
    "barcode": "",
    "sample": true,
-   "demo": "p31"
+   "demo": "p34"
   },
   {
    "id": "s071",
@@ -1000,7 +1000,7 @@
    "uses": "فيتامين د اليومي",
    "barcode": "",
    "sample": true,
-   "demo": "p38"
+   "demo": "p57"
   },
   {
    "id": "s072",
@@ -1014,7 +1014,7 @@
    "uses": "نمو الأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p32"
+   "demo": "p42"
   },
   {
    "id": "s073",
@@ -1028,7 +1028,7 @@
    "uses": "توازن بكتيريا الأمعاء",
    "barcode": "",
    "sample": true,
-   "demo": "p33"
+   "demo": "p36"
   },
   {
    "id": "s074",
@@ -1042,7 +1042,7 @@
    "uses": "مضاد أكسدة",
    "barcode": "",
    "sample": true,
-   "demo": "p34"
+   "demo": "p35"
   },
   {
    "id": "s075",
@@ -1056,7 +1056,7 @@
    "uses": "صحة القلب والمخ",
    "barcode": "",
    "sample": true,
-   "demo": "p39"
+   "demo": "p43"
   },
   {
    "id": "s076",
@@ -1070,7 +1070,7 @@
    "uses": "خافض حرارة ومسكن للأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p44"
+   "demo": "p54"
   },
   {
    "id": "s077",
@@ -1084,7 +1084,7 @@
    "uses": "خافض حرارة للأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p45"
+   "demo": "p54"
   },
   {
    "id": "s078",
@@ -1098,80 +1098,10 @@
    "uses": "مضاد حيوي للأطفال",
    "barcode": "",
    "sample": true,
-   "demo": "p46"
+   "demo": "p54"
   },
   {
    "id": "s079",
-   "name": "زيثروماكس شراب 30 مل",
-   "scientific": "أزيثرومايسين 200 مجم/5 مل",
-   "form": "شراب",
-   "company": "فايزر",
-   "price": 140,
-   "stock": 7,
-   "minStock": 6,
-   "uses": "مضاد حيوي للصدر",
-   "barcode": "",
-   "sample": true,
-   "demo": "p47"
-  },
-  {
-   "id": "s080",
-   "name": "كلاريتين شراب 100 مل",
-   "scientific": "لوراتادين 5 مجم/5 مل",
-   "form": "شراب",
-   "company": "باير",
-   "price": 70,
-   "stock": 11,
-   "minStock": 6,
-   "uses": "حساسية الأطفال",
-   "barcode": "",
-   "sample": true,
-   "demo": "p44"
-  },
-  {
-   "id": "s081",
-   "name": "زيرتك شراب 100 مل",
-   "scientific": "سيتريزين 5 مجم/5 مل",
-   "form": "شراب",
-   "company": "إيبيكو",
-   "price": 35,
-   "stock": 0,
-   "minStock": 6,
-   "uses": "حساسية وحكة",
-   "barcode": "",
-   "sample": true,
-   "demo": "p45"
-  },
-  {
-   "id": "s082",
-   "name": "فنتولين شراب 100 مل",
-   "scientific": "سالبيوتامول",
-   "form": "شراب",
-   "company": "جلاكسو",
-   "price": 40,
-   "stock": 9,
-   "minStock": 6,
-   "uses": "كحة وصفير بالصدر",
-   "barcode": "",
-   "sample": true,
-   "demo": "p46"
-  },
-  {
-   "id": "s083",
-   "name": "بروسبان شراب 100 مل",
-   "scientific": "مستخلص الأعشاب",
-   "form": "شراب",
-   "company": "سانوفي",
-   "price": 75,
-   "stock": 16,
-   "minStock": 6,
-   "uses": "كحة وبلغم",
-   "barcode": "",
-   "sample": true,
-   "demo": "p47"
-  },
-  {
-   "id": "s084",
    "name": "توبكس قطرة عين 5 مل",
    "scientific": "توبراميسين 0.3%",
    "form": "قطرة",
@@ -1185,7 +1115,7 @@
    "demo": "p48"
   },
   {
-   "id": "s085",
+   "id": "s080",
    "name": "بريتانول قطرة عين 5 مل",
    "scientific": "بريدنيزولون",
    "form": "قطرة",
@@ -1199,7 +1129,7 @@
    "demo": "p49"
   },
   {
-   "id": "s086",
+   "id": "s081",
    "name": "تيرز قطرة عين 10 مل",
    "scientific": "دموع صناعية",
    "form": "قطرة",
@@ -1213,7 +1143,7 @@
    "demo": "p48"
   },
   {
-   "id": "s087",
+   "id": "s082",
    "name": "أوبتيفين قطرة عين 10 مل",
    "scientific": "نافازولين",
    "form": "قطرة",
@@ -1227,7 +1157,35 @@
    "demo": "p49"
   },
   {
-   "id": "s088",
+   "id": "s083",
+   "name": "أوتو قطرة أذن 10 مل",
+   "scientific": "أوفلوكساسين",
+   "form": "قطرة",
+   "company": "أمون",
+   "price": 42,
+   "stock": 0,
+   "minStock": 6,
+   "uses": "التهاب الأذن",
+   "barcode": "",
+   "sample": true,
+   "demo": "p48"
+  },
+  {
+   "id": "s084",
+   "name": "أوتال قطرة أذن 10 مل",
+   "scientific": "أوفلوكساسين + ليدوكايين",
+   "form": "قطرة",
+   "company": "إيبيكو",
+   "price": 50,
+   "stock": 11,
+   "minStock": 6,
+   "uses": "ألم والتهاب الأذن",
+   "barcode": "",
+   "sample": true,
+   "demo": "p49"
+  },
+  {
+   "id": "s085",
    "name": "فنتولين بخاخ 100 ميكروجرام",
    "scientific": "سالبيوتامول",
    "form": "بخاخ",
@@ -1241,7 +1199,7 @@
    "demo": "p50"
   },
   {
-   "id": "s089",
+   "id": "s086",
    "name": "سيريتايد بخاخ 120 جرعة",
    "scientific": "فلوتيكازون + سالميتيرول",
    "form": "بخاخ",
@@ -1255,7 +1213,7 @@
    "demo": "p51"
   },
   {
-   "id": "s090",
+   "id": "s087",
    "name": "أوتريفين بخاخ أنف 10 مل",
    "scientific": "أوكسي ميتازولين",
    "form": "بخاخ",
@@ -1269,7 +1227,7 @@
    "demo": "p52"
   },
   {
-   "id": "s091",
+   "id": "s088",
    "name": "نازونيكس بخاخ أنف 120 جرعة",
    "scientific": "موميتازون",
    "form": "بخاخ",
@@ -1280,10 +1238,10 @@
    "uses": "حساسية الأنف",
    "barcode": "",
    "sample": true,
-   "demo": "p50"
+   "demo": "p55"
   },
   {
-   "id": "s092",
+   "id": "s089",
    "name": "بيكلوميتازون بخاخ 200 جرعة",
    "scientific": "بيكلوميتازون",
    "form": "بخاخ",
@@ -1294,10 +1252,108 @@
    "uses": "حساسية الأنف",
    "barcode": "",
    "sample": true,
-   "demo": "p51"
+   "demo": "p52"
+  },
+  {
+   "id": "s090",
+   "name": "ميتفورمين 500 مجم 30 قرص",
+   "scientific": "ميتفورمين هيدروكلوريد 500 مجم",
+   "form": "أقراص",
+   "company": "مينا فارم",
+   "price": 36,
+   "stock": 22,
+   "minStock": 6,
+   "uses": "لعلاج السكر من النوع الثاني",
+   "barcode": "",
+   "sample": true,
+   "demo": "p40"
+  },
+  {
+   "id": "s091",
+   "name": "أملوديبين 5 مجم 30 قرص",
+   "scientific": "أملوديبين بيسيلات 5 مجم",
+   "form": "أقراص",
+   "company": "إيبيكو",
+   "price": 42,
+   "stock": 15,
+   "minStock": 6,
+   "uses": "لضغط الدم المرتفع",
+   "barcode": "",
+   "sample": true,
+   "demo": "p01"
+  },
+  {
+   "id": "s092",
+   "name": "أتورفاستاتين 20 مجم 30 قرص",
+   "scientific": "أتورفاستاتين 20 مجم",
+   "form": "أقراص",
+   "company": "هيكما",
+   "price": 58,
+   "stock": 9,
+   "minStock": 6,
+   "uses": "لخفض الكوليسترول",
+   "barcode": "",
+   "sample": true,
+   "demo": "p03"
   },
   {
    "id": "s093",
+   "name": "أوميبرازول 20 مجم 30 قرص",
+   "scientific": "أوميبرازول 20 مجم",
+   "form": "أقراص",
+   "company": "أمون",
+   "price": 30,
+   "stock": 31,
+   "minStock": 6,
+   "uses": "لحموضة المعدة والارتجاع",
+   "barcode": "",
+   "sample": true,
+   "demo": "p05"
+  },
+  {
+   "id": "s094",
+   "name": "سيتريزين 10 مجم 20 قرص",
+   "scientific": "سيتريزين ثنائي الهيدروكلوريد 10 مجم",
+   "form": "أقراص",
+   "company": "مينا فارم",
+   "price": 18,
+   "stock": 44,
+   "minStock": 6,
+   "uses": "لحساسية الأنف والأرتيكاريا",
+   "barcode": "",
+   "sample": true,
+   "demo": "p07"
+  },
+  {
+   "id": "s095",
+   "name": "ديكلوفيناك 50 مجم 30 قرص",
+   "scientific": "ديكلوفيناك صوديوم 50 مجم",
+   "form": "أقراص",
+   "company": "نوبل",
+   "price": 25,
+   "stock": 12,
+   "minStock": 6,
+   "uses": "لآلام المفاصل والعضلات",
+   "barcode": "",
+   "sample": true,
+   "demo": "p11"
+  },
+  {
+   "id": "s096",
+   "name": "أزيثرومايسين 500 مجم 6 أقراص",
+   "scientific": "أزيثرومايسين 500 مجم",
+   "form": "أقراص",
+   "company": "مينا فارم",
+   "price": 66,
+   "stock": 8,
+   "minStock": 6,
+   "uses": "مضاد حيوي لالتهابات الحلق والجهاز التنفسي",
+   "barcode": "",
+   "sample": true,
+   "demo": "p28"
+  },
+  {
+   "id": "s097",
    "name": "كريم بيتاميثازون 30 جم",
    "scientific": "بيتاميثازون فاليرات 0.1%",
    "form": "كريم",
@@ -1311,7 +1367,7 @@
    "demo": "p53"
   },
   {
-   "id": "s094",
+   "id": "s098",
    "name": "مرهم حمض الفيوسيديك 15 جم",
    "scientific": "حمض الفيوسيديك 2%",
    "form": "كريم",
@@ -1320,6 +1376,34 @@
    "stock": 7,
    "minStock": 6,
    "uses": "التهابات جلدية بكتيرية",
+   "barcode": "",
+   "sample": true,
+   "demo": "p58"
+  },
+  {
+   "id": "s099",
+   "name": "كريم كلوتريمازول 20 جم",
+   "scientific": "كلوتريمازول 1%",
+   "form": "كريم",
+   "company": "إيبيكو",
+   "price": 25,
+   "stock": 20,
+   "minStock": 6,
+   "uses": "فطريات الجلد",
+   "barcode": "",
+   "sample": true,
+   "demo": "p53"
+  },
+  {
+   "id": "s100",
+   "name": "كريم مرطب يوريا 10% 50 جم",
+   "scientific": "يوريا 10%",
+   "form": "كريم",
+   "company": "سيديكو",
+   "price": 40,
+   "stock": 12,
+   "minStock": 6,
+   "uses": "جفاف وتشققات الجلد",
    "barcode": "",
    "sample": true,
    "demo": "p53"
