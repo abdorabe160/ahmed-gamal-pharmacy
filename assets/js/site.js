@@ -232,18 +232,26 @@
   }
   function rankByShape(source) {
     return SCAN.fingerprint(source).then(function (fp) {
+      if ((fp.std || 0) < 12) return [];
       var scored = [];
       state.items.forEach(function (m) {
-        if (!m.hash && !m.hashc) return;
-        scored.push({ m: m, d: SCAN.itemDistance(m, fp) });
+        if (!m.ph) return;
+        var d = SCAN.phashDistance(m.ph, fp.ph);
+        var col = m.sig ? SCAN.sigSim(m.sig, fp.sig) : 0;
+        scored.push({ m: m, d: d, col: col });
       });
       scored.sort(function (a, b) { return a.d - b.d; });
       var out = [];
-      for (var i = 0; i < scored.length && i < 3; i++) {
-        if (scored[i].d > 12) break;
-        var strong = scored[i].d <= 6;
-        if (i > 0 && !strong) break;
-        out.push({ m: scored[i].m, d: scored[i].d });
+      for (var i = 0; i < scored.length && out.length < 2; i++) {
+        var x = scored[i];
+        if (x.d > 12) break;
+        if (x.col < 0.6) continue;
+        var next = scored[i + 1];
+        if (next && next.d <= 12 && next.col >= 0.6 && (next.d - x.d) < 4) {
+          out.push({ m: x.m, strong: false });
+          continue;
+        }
+        out.push({ m: x.m, strong: x.d <= 8 && x.col >= 0.75 });
       }
       return out;
     });
@@ -259,16 +267,18 @@
       return rankByShape(source).then(function (list) {
         scHint.textContent = SC_HINT;
         if (!list.length) {
-          var noPhoto = state.items.filter(function (m) { return m.hash || m.hashc; }).length;
+          var noPhoto = state.items.filter(function (m) { return !!m.ph; }).length;
           scShow([], noPhoto
             ? 'مفيش تطابق واثق. جرّب تقرّب الكاميرا على الباركود، أو اكتب الاسم في البحث.'
             : 'مفيش أصناف عندها صور لسه، فمش ممكن نطابق الشكل. اكتب الاسم أو امسح الباركود.');
           return;
         }
         var rows = list.map(function (x) {
-          return scRow(x.m, x.d <= 6 ? 'الشكل قريب جدًا' : 'الشكل قريب — راجع الاسم قبل ما تعتمد');
+          return scRow(x.m, x.strong ? 'شكل العلبة مطابق للصورة المحفوظة' : 'الشكل قريب — مش أكيد');
         });
-        scShow(rows, 'شكل العلبة بيشبه الأصناف دي. راجع الاسم بنفسك قبل ما تعتمد.');
+        scShow(rows, list.length === 1 && list[0].strong
+          ? 'شكل العلبة مطابق للصورة اللي عندنا. راجع الاسم برضه قبل ما تعتمد.'
+          : 'في أكتر من شكل قريب. راجع الاسم بنفسك قبل ما تعتمد.');
       });
     }).catch(function () {
       scHint.textContent = 'مش قادر أقرا الصورة دي. جرّب صورة أوضح.';

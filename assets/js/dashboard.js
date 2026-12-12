@@ -237,12 +237,12 @@
       save();
     };
     if (!pendingImage || /^https?:/i.test(pendingImage)) {
-      data.hash = ''; data.hashc = '';
+      data.hash = ''; data.hashc = ''; data.sig = '';
       finish();
     } else {
       SCAN.fingerprint(pendingImage).then(function (fp) {
-        data.hash = fp.hash; data.hashc = fp.hashc; finish();
-      }).catch(function () { data.hash = ''; data.hashc = ''; finish(); });
+        data.hash = fp.hash; data.hashc = fp.hashc; data.sig = fp.sig; data.ph = fp.ph; data.std = fp.std; finish();
+      }).catch(function () { data.hash = ''; data.hashc = ''; data.sig = ''; data.ph = ''; data.std = 0; finish(); });
     }
   });
 
@@ -332,7 +332,7 @@
         return SCAN.fingerprint(dataUrl).then(function (fp) {
           var g = guessItem(f.name);
           bulk.rows.push({
-            fileName: f.name, dataUrl: dataUrl, hash: fp.hash, hashc: fp.hashc,
+            fileName: f.name, dataUrl: dataUrl, hash: fp.hash, hashc: fp.hashc, sig: fp.sig, ph: fp.ph, std: fp.std,
             itemId: g ? g.id : '', guess: !!g
           });
         });
@@ -369,6 +369,9 @@
       m.image = row.dataUrl;
       m.hash = row.hash;
       m.hashc = row.hashc;
+      m.sig = row.sig || '';
+      m.ph = row.ph || '';
+      m.std = row.std || 0;
       m.updatedAt = new Date().toISOString();
       n++;
     });
@@ -524,7 +527,7 @@
     files.forEach(function (f) {
       SCAN.compress(f, 720, 0.82).then(function (dataUrl) {
         return SCAN.fingerprint(dataUrl).then(function (fp) {
-          imp.images[AGM.norm(baseName(f.name))] = { dataUrl: dataUrl, hash: fp.hash, hashc: fp.hashc };
+          imp.images[AGM.norm(baseName(f.name))] = { dataUrl: dataUrl, hash: fp.hash, hashc: fp.hashc, sig: fp.sig, ph: fp.ph, std: fp.std };
         });
       }).catch(function () {}).then(function () {
         pending--;
@@ -591,13 +594,16 @@
       };
       var iv = String(get('image') || '').trim();
       var pic = null;
-      if (/^https?:\/\//i.test(iv)) pic = { image: iv, hash: '', hashc: '' };
+      if (/^https?:\/\//i.test(iv)) pic = { image: iv, hash: '', hashc: '', sig: '', ph: '', std: 0 };
       else if (iv) pic = imp.images[AGM.norm(baseName(iv))] || null;
       incoming.push({
         id: AGM.uid(),
         image: pic ? (pic.image || pic.dataUrl || '') : '',
         hash: pic ? (pic.hash || '') : '',
         hashc: pic ? (pic.hashc || '') : '',
+        sig: pic ? (pic.sig || '') : '',
+        ph: pic ? (pic.ph || '') : '',
+        std: pic && pic.std ? pic.std : 0,
         name: nm,
         price: AGM.num(get('price')),
         stock: AGM.num(get('stock')),
@@ -628,7 +634,7 @@
           if (n.form) hit.form = n.form;
           if (n.scientific) hit.scientific = n.scientific;
           if (n.barcode) hit.barcode = n.barcode;
-          if (n.image) { hit.image = n.image; hit.hash = n.hash || ''; hit.hashc = n.hashc || ''; }
+          if (n.image) { hit.image = n.image; hit.hash = n.hash || ''; hit.hashc = n.hashc || ''; hit.sig = n.sig || ''; hit.ph = n.ph || ''; hit.std = n.std || 0; }
           hit.updatedAt = n.updatedAt;
           delete hit.sample;
         } else {

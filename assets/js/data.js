@@ -62,6 +62,9 @@ window.AGM = (function () {
         image: typeof m.image === 'string' ? m.image : '',
         hash: typeof m.hash === 'string' ? m.hash : '',
         hashc: typeof m.hashc === 'string' ? m.hashc : '',
+        sig: typeof m.sig === 'string' ? m.sig : '',
+        ph: typeof m.ph === 'string' ? m.ph : '',
+        std: typeof m.std === 'number' ? m.std : 0,
         sample: m.sample === true,
         updatedAt: m.updatedAt || null
       };

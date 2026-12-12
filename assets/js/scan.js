@@ -94,8 +94,88 @@ window.SCAN = (function () {
   /* بيرجع {hash, hashc} — بصمة الصورة كاملة وبصمة النص في النص */
   function fingerprint(source) {
     return toCanvas(source).then(function (c) {
-      return { hash: dhashCanvas(c), hashc: dhashCanvas(centerCrop(c, 0.66)) };
+      return {
+        hash: dhashCanvas(c),
+        hashc: dhashCanvas(centerCrop(c, 0.66)),
+        sig: signatureOf(c),
+        ph: phashOf(c),
+        std: Math.round(contrastOf(c))
+      };
     });
+  }
+
+  /* ---------- بصمة الألوان (شبكة 8×8) — بتفرّق بين علبة وعلبة ---------- */
+  function signatureOf(canvas) {
+    var c = document.createElement('canvas');
+    c.width = 8; c.height = 8;
+    var x = c.getContext('2d');
+    x.imageSmoothingEnabled = true;
+    x.drawImage(canvas, 0, 0, 8, 8);
+    var d = x.getImageData(0, 0, 8, 8).data;
+    var out = '';
+    for (var i = 0; i < d.length; i += 4) {
+      out += ((d[i] >> 4) & 15).toString(16) + ((d[i + 1] >> 4) & 15).toString(16) + ((d[i + 2] >> 4) & 15).toString(16);
+    }
+    return out;
+  }
+
+  function sigSim(a, b) {
+    if (!a || !b || a.length !== b.length || a.length !== 192) return 0;
+    var sum = 0, n = 0;
+    for (var i = 0; i < a.length; i++) {
+      sum += Math.abs(parseInt(a[i], 16) * 17 - parseInt(b[i], 16) * 17);
+      n++;
+    }
+    return 1 - (sum / n) / 255;
+  }
+
+  /* ---------- بصمة الشكل عالية الدقة (33×32) ---------- */
+  function phashOf(canvas) {
+    var gw = 33, gh = 32;
+    var c = document.createElement('canvas');
+    c.width = gw; c.height = gh;
+    var x = c.getContext('2d');
+    x.imageSmoothingEnabled = true;
+    x.drawImage(canvas, 0, 0, gw, gh);
+    var d = x.getImageData(0, 0, gw, gh).data;
+    var g = [];
+    for (var i = 0; i < d.length; i += 4) g.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+    var hex = '', acc = 0, n = 0;
+    for (var y = 0; y < gh; y++) {
+      for (var x2 = 0; x2 < gw - 1; x2++) {
+        acc = (acc << 1) | (g[y * gw + x2] > g[y * gw + x2 + 1] ? 1 : 0);
+        n++;
+        if (n === 4) { hex += acc.toString(16); acc = 0; n = 0; }
+      }
+    }
+    return hex;
+  }
+
+  function phashDistance(a, b) {
+    if (!a || !b || a.length !== b.length) return 100;
+    var d = 0;
+    for (var i = 0; i < a.length; i++) {
+      d += popcount(parseInt(a[i], 16) ^ parseInt(b[i], 16));
+    }
+    return d / (a.length * 4) * 100;
+  }
+
+  /* تباين الصورة — صورة سادة (حيطة/ورقة) مش صورة علبة */
+  function contrastOf(canvas) {
+    var c = document.createElement('canvas');
+    c.width = 32; c.height = 32;
+    var x = c.getContext('2d');
+    x.drawImage(canvas, 0, 0, 32, 32);
+    var d = x.getImageData(0, 0, 32, 32).data;
+    var n = 0, mean = 0, vals = [];
+    for (var i = 0; i < d.length; i += 4) {
+      var v = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      vals.push(v); mean += v; n++;
+    }
+    mean /= n;
+    var vr = 0;
+    for (var k = 0; k < vals.length; k++) vr += (vals[k] - mean) * (vals[k] - mean);
+    return Math.sqrt(vr / n);
   }
 
   function popcount(n) {
@@ -250,6 +330,8 @@ window.SCAN = (function () {
     compress: compress, loadImage: loadImage, toCanvas: toCanvas,
     fingerprint: fingerprint, distance: distance, itemDistance: itemDistance,
     decodeBarcode: decodeBarcode, decodeGrayRow: decodeGrayRow,
+    signatureOf: signatureOf, sigSim: sigSim,
+    phashOf: phashOf, phashDistance: phashDistance, contrastOf: contrastOf,
     grayOf: grayOf, dhashCanvas: dhashCanvas
   };
 })();
