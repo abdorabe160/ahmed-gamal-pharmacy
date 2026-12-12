@@ -408,3 +408,9 @@ summary{cursor:pointer;font-size:var(--fs-xs);font-weight:700}
   .seg .chip{padding:4px 8px;font-size:11.5px;letter-spacing:0}
   .chip .n{font-size:10px;margin-inline-start:2px}
 }
+
+/* ---------- form tabs: wrap instead of cutting a label at the edge ---------- */
+@media (max-width:560px){
+  .cats{flex-wrap:wrap;overflow:visible;column-gap:4px;row-gap:0;padding-bottom:5px}
+  .cat{padding:7px 8px 5px;font-size:12.5px}
+}
