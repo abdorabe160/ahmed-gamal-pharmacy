@@ -66,3 +66,6 @@
 | `assets/img/demo/p58.jpg` | ساشيه كريم/مرهم | كريم | Sealed Single Use Ointment Straw Tube | Tannaidhe | CC BY 2.0 | https://www.flickr.com/photos/40276622@N07/8367562951 |
 
 التصنيفات المستخدمة: شريط أقراص، أقراص سايبة (مستديرة/مستطيلة)، برطمان أقراص، شريط كبسولات، كبسولات سايبة، زجاجة كبسولات، كبسولات جيلاتينية، زجاجة شراب، زجاجة قطرة، بخاخ أنف، بخاخ ربو، أنبوبة كريم، ساشيه مرهم.
+| `assets/img/demo/p73.jpg` | بخاخ ربو (إنهيلر) | بخاخ | 2022070501 Asthma-Inhalator links 2022 | VSchagow | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2022070501_Asthma-Inhalator_links_2022.jpg |
+| `assets/img/demo/p74.jpg` | زجاجة قطرة بقطّارة | قطرة | Dropper bottle, blank retro label | rawpixel | CC0 1.0 | https://www.rawpixel.com/image/11515770/dropper-bottle-blank-retro-label |
+| `assets/img/demo/p72.jpg` | بخاخ أنف | بخاخ | Nässpray | TS Eriksson | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:N%C3%A4sspray.jpg |

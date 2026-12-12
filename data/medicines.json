@@ -20,7 +20,7 @@
    "uses": "انسداد الأنف",
    "barcode": "",
    "sample": true,
-   "demo": "p55"
+   "demo": "p72"
   },
   {
    "id": "s034",
@@ -748,7 +748,7 @@
    "uses": "التهاب العين البكتيري",
    "barcode": "",
    "sample": true,
-   "demo": "p49"
+   "demo": "p74"
   },
   {
    "id": "s072",
@@ -1028,7 +1028,7 @@
    "uses": "نوبة الربو وضيق النفس",
    "barcode": "",
    "sample": true,
-   "demo": "p51"
+   "demo": "p73"
   },
   {
    "id": "s059",

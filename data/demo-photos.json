@@ -998,6 +998,48 @@
    "licenceUrl": "",
    "source": "https://www.rawpixel.com/image/8939642/scarab-uninscribed-ancient-egyptian",
    "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية."
+  },
+  "p72": {
+   "file": "assets/img/demo/p72.jpg",
+   "thumb": "assets/img/demo/t/p72.jpg",
+   "form": "بخاخ",
+   "presentation": "",
+   "title": "Nässpray",
+   "author": "TS Eriksson",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:N%C3%A4sspray.jpg",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية.",
+   "depicts": "nasal_spray",
+   "depictsAr": "بخاخ أنف"
+  },
+  "p73": {
+   "file": "assets/img/demo/p73.jpg",
+   "thumb": "assets/img/demo/t/p73.jpg",
+   "form": "بخاخ",
+   "presentation": "",
+   "title": "2022070501 Asthma-Inhalator links 2022",
+   "author": "VSchagow",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:2022070501_Asthma-Inhalator_links_2022.jpg",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية.",
+   "depicts": "inhaler",
+   "depictsAr": "بخاخ ربو (إنهيلر)"
+  },
+  "p74": {
+   "file": "assets/img/demo/p74.jpg",
+   "thumb": "assets/img/demo/t/p74.jpg",
+   "form": "قطرة",
+   "presentation": "",
+   "title": "Dropper bottle, blank retro label",
+   "author": "rawpixel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://www.rawpixel.com/image/11515770/dropper-bottle-blank-retro-label",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية. (مقصورة: تم قص الصورة على الزجاجة)",
+   "depicts": "dropper_bottle",
+   "depictsAr": "زجاجة قطرة بقطّارة"
   }
  }
 }

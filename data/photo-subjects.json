@@ -781,6 +781,39 @@
    "author": "artinstitutechicago",
    "licence": "CC0 1.0",
    "source": "https://www.rawpixel.com/image/8939642/scarab-uninscribed-ancient-egyptian"
+  },
+  {
+   "key": "p72",
+   "depicts": "nasal_spray",
+   "depictsAr": "بخاخ أنف",
+   "form": "بخاخ",
+   "file": "assets/img/demo/p72.jpg",
+   "title": "Nässpray",
+   "author": "TS Eriksson",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:N%C3%A4sspray.jpg"
+  },
+  {
+   "key": "p73",
+   "depicts": "inhaler",
+   "depictsAr": "بخاخ ربو (إنهيلر)",
+   "form": "بخاخ",
+   "file": "assets/img/demo/p73.jpg",
+   "title": "2022070501 Asthma-Inhalator links 2022",
+   "author": "VSchagow",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2022070501_Asthma-Inhalator_links_2022.jpg"
+  },
+  {
+   "key": "p74",
+   "depicts": "dropper_bottle",
+   "depictsAr": "زجاجة قطرة بقطّارة",
+   "form": "قطرة",
+   "file": "assets/img/demo/p74.jpg",
+   "title": "Dropper bottle, blank retro label",
+   "author": "rawpixel",
+   "licence": "CC0 1.0",
+   "source": "https://www.rawpixel.com/image/11515770/dropper-bottle-blank-retro-label"
   }
  ]
 }
