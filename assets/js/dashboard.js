@@ -56,7 +56,8 @@
     el.innerHTML =
       '<div class="rthumb" style="' + ART.style(m.form) + '">' + ART.inner(m) + '</div>' +
       '<div class="rmain">' +
-        '<div class="row-top"><div><h3>' + AGM.esc(m.name) + '</h3>' +
+        '<div class="rtitle"><h3>' + AGM.esc(m.name) + '</h3>' +
+        '<span class="badge ' + st + '">' + LAB[st] + '</span></div>' +
         '<p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ') || '—') + '</p>' +
         ((m.sample || !AGM.hasPhoto(m))
           ? '<div class="row-tags">' +
@@ -64,19 +65,18 @@
             (AGM.hasPhoto(m) ? '' : '<span class="badge nophoto">محتاج صورة</span>') +
             '</div>'
           : '') +
-        '</div>' +
-        '<span class="badge ' + st + '">' + LAB[st] + '</span></div>' +
-        '<div class="row-bottom"><div class="nums">' +
-        '<span>السعر <b>' + AGM.money(m.price) + '</b></span>' +
-        '<span>المخزون <b>' + AGM.num(m.stock) + '</b></span>' +
-        '<span>حد الطلب <b>' + AGM.num(m.minStock) + '</b></span>' +
+      '</div>' +
+      '<div class="rmetrics">' +
+        '<span class="m"><span class="k">السعر</span><b>' + AGM.money(m.price) + '</b></span>' +
+        '<span class="m"><span class="k">المخزون</span><b>' + AGM.num(m.stock) + '</b></span>' +
+        '<span class="m"><span class="k">حد الطلب</span><b>' + AGM.num(m.minStock) + '</b></span>' +
         (st !== 'ok' ? '<span class="need">اطلب ' + AGM.needQty(m) + '</span>' : '') +
-        '</div><div class="row-actions">' +
+      '</div>' +
+      '<div class="row-actions">' +
         '<button class="mini" type="button" data-act="minus" data-id="' + m.id + '" aria-label="ناقص واحدة">−</button>' +
         '<button class="mini" type="button" data-act="plus" data-id="' + m.id + '" aria-label="زود واحدة">+</button>' +
         '<button class="mini" type="button" data-act="edit" data-id="' + m.id + '">تعديل</button>' +
         '<button class="mini danger" type="button" data-act="del" data-id="' + m.id + '" aria-label="حذف">حذف</button>' +
-        '</div></div>' +
       '</div>';
     return el;
   }
