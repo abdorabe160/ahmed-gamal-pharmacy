@@ -244,14 +244,12 @@
       var out = [];
       for (var i = 0; i < scored.length && out.length < 2; i++) {
         var x = scored[i];
-        if (x.d > 12) break;
+        if (x.d > 18) break;
         if (x.col < 0.6) continue;
+        var strong = x.d <= 10 && x.col >= 0.75;
         var next = scored[i + 1];
-        if (next && next.d <= 12 && next.col >= 0.6 && (next.d - x.d) < 4) {
-          out.push({ m: x.m, strong: false });
-          continue;
-        }
-        out.push({ m: x.m, strong: x.d <= 8 && x.col >= 0.75 });
+        if (strong && (!next || next.d > x.d + 6)) { out.push({ m: x.m, strong: true }); break; }
+        out.push({ m: x.m, strong: false });
       }
       return out;
     });
