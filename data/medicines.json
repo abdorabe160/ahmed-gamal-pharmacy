@@ -31,19 +31,6 @@
    "demo": "tab-white"
   },
   {
-   "id": "s03",
-   "name": "فولتارين 50 مجم 20 قرص",
-   "scientific": "ديكلوفيناك صوديوم",
-   "form": "أقراص",
-   "company": "نوفارتس",
-   "price": 60,
-   "stock": 0,
-   "minStock": 6,
-   "uses": "مسكن ومضاد للالتهاب في آلام العضلات والمفاصل",
-   "barcode": "",
-   "sample": true
-  },
-  {
    "id": "s04",
    "name": "كتافلام 50 مجم 20 قرص",
    "scientific": "ديكلوفيناك بوتاسيوم",
@@ -86,19 +73,6 @@
    "demo": "tab-blister"
   },
   {
-   "id": "s07",
-   "name": "فلاجيل 500 مجم 20 قرص",
-   "scientific": "ميترونيدازول",
-   "form": "أقراص",
-   "company": "سانوفي",
-   "price": 35,
-   "stock": 4,
-   "minStock": 8,
-   "uses": "مضاد للطفيليات والالتهابات المعوية",
-   "barcode": "",
-   "sample": true
-  },
-  {
    "id": "s08",
    "name": "زيثروماكس 500 مجم 3 أقراص",
    "scientific": "أزيثرومايسين",
@@ -111,19 +85,6 @@
    "barcode": "",
    "sample": true,
    "demo": "tab-grey"
-  },
-  {
-   "id": "s09",
-   "name": "كلاريتين 10 مجم 20 قرص",
-   "scientific": "لوراتادين",
-   "form": "أقراص",
-   "company": "باير",
-   "price": 85,
-   "stock": 0,
-   "minStock": 5,
-   "uses": "لعلاج الحساسية وحكة الجلد والعطس",
-   "barcode": "",
-   "sample": true
   },
   {
    "id": "s10",
@@ -152,19 +113,6 @@
    "barcode": "",
    "sample": true,
    "demo": "tab-leaf"
-  },
-  {
-   "id": "s12",
-   "name": "فيتامين سي 500 مجم 20 قرص",
-   "scientific": "أسكوربيك أسيد",
-   "form": "أقراص",
-   "company": "إيبيكو",
-   "price": 50,
-   "stock": 3,
-   "minStock": 6,
-   "uses": "مكمل فيتامين سي لتقوية المناعة",
-   "barcode": "",
-   "sample": true
   },
   {
    "id": "s13",
