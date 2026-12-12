@@ -814,6 +814,28 @@
    "author": "rawpixel",
    "licence": "CC0 1.0",
    "source": "https://www.rawpixel.com/image/11515770/dropper-bottle-blank-retro-label"
+  },
+  {
+   "key": "p75",
+   "depicts": "inhaler",
+   "depictsAr": "بخاخ ربو (إنهيلر)",
+   "form": "بخاخ",
+   "file": "assets/img/demo/p75.jpg",
+   "title": "2022070502 Asthma-Inhalator rechts 2022",
+   "author": "VSchagow",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2022070502_Asthma-Inhalator_rechts_2022.jpg"
+  },
+  {
+   "key": "p76",
+   "depicts": "nasal_spray",
+   "depictsAr": "بخاخ أنف",
+   "form": "بخاخ",
+   "file": "assets/img/demo/p76.jpg",
+   "title": "Nasal spray",
+   "author": "nasal spray (Commons uploader)",
+   "licence": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nasal_spray.jpg"
   }
  ]
 }

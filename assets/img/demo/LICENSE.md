@@ -69,3 +69,7 @@
 | `assets/img/demo/p73.jpg` | بخاخ ربو (إنهيلر) | بخاخ | 2022070501 Asthma-Inhalator links 2022 | VSchagow | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2022070501_Asthma-Inhalator_links_2022.jpg |
 | `assets/img/demo/p74.jpg` | زجاجة قطرة بقطّارة | قطرة | Dropper bottle, blank retro label | rawpixel | CC0 1.0 | https://www.rawpixel.com/image/11515770/dropper-bottle-blank-retro-label |
 | `assets/img/demo/p72.jpg` | بخاخ أنف | بخاخ | Nässpray | TS Eriksson | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:N%C3%A4sspray.jpg |
+| `assets/img/demo/p75.jpg` | بخاخ ربو (إنهيلر) | بخاخ | 2022070502 Asthma-Inhalator rechts 2022 | VSchagow | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2022070502_Asthma-Inhalator_rechts_2022.jpg |
+| `assets/img/demo/p76.jpg` | بخاخ أنف | بخاخ | Nasal spray | nasal spray (Commons uploader) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Nasal_spray.jpg |
+
+> `p76.jpg`: مقصوصة على فوهة البخاخ والرقبة، مع تعديل إضاءة (الصورة الأصلية ناقصة النور). التعديل على نسخة المشروع، والأصل على كومنز.

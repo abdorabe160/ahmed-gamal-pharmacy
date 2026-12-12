@@ -1040,6 +1040,34 @@
    "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية. (مقصورة: تم قص الصورة على الزجاجة)",
    "depicts": "dropper_bottle",
    "depictsAr": "زجاجة قطرة بقطّارة"
+  },
+  "p75": {
+   "file": "assets/img/demo/p75.jpg",
+   "thumb": "assets/img/demo/t/p75.jpg",
+   "form": "بخاخ",
+   "presentation": "",
+   "title": "2022070502 Asthma-Inhalator rechts 2022",
+   "author": "VSchagow",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:2022070502_Asthma-Inhalator_rechts_2022.jpg",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية.",
+   "depicts": "inhaler",
+   "depictsAr": "بخاخ ربو (إنهيلر)"
+  },
+  "p76": {
+   "file": "assets/img/demo/p76.jpg",
+   "thumb": "assets/img/demo/t/p76.jpg",
+   "form": "بخاخ",
+   "presentation": "",
+   "title": "Nasal spray",
+   "author": "nasal spray (Commons uploader)",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Nasal_spray.jpg",
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية. (مقصورة على فوهة البخاخ والرقبة، مع تعديل إضاءة لصورة أصلها ناقصة النور)",
+   "depicts": "nasal_spray",
+   "depictsAr": "بخاخ أنف"
   }
  }
 }
