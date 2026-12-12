@@ -1,0 +1,122 @@
+(function () {
+  var grid = document.getElementById('grid');
+  var empty = document.getElementById('empty');
+  var countEl = document.getElementById('count');
+  var search = document.getElementById('search');
+  var chips = document.getElementById('chips');
+  var modal = document.getElementById('modal');
+  var notice = document.getElementById('sampleNotice');
+  var updated = document.getElementById('updated');
+  var LABELS = { ok: 'متوفر', low: 'قارب على الخلاص', out: 'غير متوفر' };
+  var state = { items: [], sample: true, updatedAt: null };
+  var filter = 'all';
+  var q = '';
+
+  function stockText(m, st) {
+    if (st === 'out') return 'خلص من المخزن';
+    if (st === 'low') return 'باقي ' + AGM.num(m.stock) + ' علبة';
+    return 'متوفر: ' + AGM.num(m.stock) + ' علبة';
+  }
+
+  function matches(m) {
+    if (filter !== 'all' && AGM.status(m) !== filter) return false;
+    if (!q) return true;
+    var hay = AGM.norm([m.name, m.scientific, m.uses, m.company, m.form].join(' '));
+    return q.split(' ').every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function card(m) {
+    var st = AGM.status(m);
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'card';
+    el.innerHTML =
+      '<div class="card-top"><h3>' + AGM.esc(m.name) +
+      (m.sample ? ' <span class="badge low" style="font-size:10px;vertical-align:middle">تجريبي</span>' : '') + '</h3>' +
+      '<span class="badge ' + st + '">' + LABELS[st] + '</span></div>' +
+      '<p class="sub">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ')) + '</p>' +
+      '<p class="uses">' + AGM.esc(m.uses || '') + '</p>' +
+      '<div class="card-bottom"><span class="price">' + AGM.money(m.price) + '</span>' +
+      '<span class="stock">' + AGM.esc(stockText(m, st)) + '</span></div>';
+    el.addEventListener('click', function () { openModal(m); });
+    return el;
+  }
+
+  function counts() {
+    var c = { all: state.items.length, ok: 0, low: 0, out: 0 };
+    state.items.forEach(function (m) { c[AGM.status(m)]++; });
+    return c;
+  }
+
+  function render() {
+    var c = counts();
+    document.getElementById('n-all').textContent = c.all;
+    document.getElementById('n-ok').textContent = c.ok;
+    document.getElementById('n-low').textContent = c.low;
+    document.getElementById('n-out').textContent = c.out;
+
+    var list = state.items.filter(matches).sort(function (a, b) {
+      var order = { out: 0, low: 1, ok: 2 };
+      var d = order[AGM.status(a)] - order[AGM.status(b)];
+      return d !== 0 ? d : String(a.name).localeCompare(String(b.name), 'ar');
+    });
+
+    grid.textContent = '';
+    list.forEach(function (m) { grid.appendChild(card(m)); });
+    empty.hidden = list.length > 0;
+    countEl.textContent = list.length + ' صنف' + (list.length !== state.items.length ? ' من ' + state.items.length : '');
+  }
+
+  function openModal(m) {
+    var st = AGM.status(m);
+    document.getElementById('m-title').textContent = m.name;
+    document.getElementById('m-sub').textContent = [m.scientific, m.form, m.company].filter(Boolean).join(' · ');
+    document.getElementById('m-badges').innerHTML =
+      '<span class="badge ' + st + '">' + LABELS[st] + '</span>' +
+      '<span class="price" style="font-size:17px">' + AGM.money(m.price) + '</span>';
+    document.getElementById('m-uses').textContent = m.uses ? 'الفايدة: ' + m.uses : 'الفايدة: مش متسجلة';
+    var rows = [
+      ['المخزون', AGM.num(m.stock) + ' علبة'],
+      ['حد إعادة الطلب', AGM.num(m.minStock) ? AGM.num(m.minStock) + ' علبة' : '—'],
+      ['الشكل', m.form || '—'],
+      ['الشركة', m.company || '—'],
+      ['الباركود', m.barcode || '—']
+    ];
+    document.getElementById('m-kv').innerHTML = rows.map(function (r) {
+      return '<dt>' + AGM.esc(r[0]) + '</dt><dd>' + AGM.esc(r[1]) + '</dd>';
+    }).join('');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('m-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  search.addEventListener('input', function () {
+    q = AGM.norm(search.value);
+    render();
+  });
+
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    filter = b.dataset.f;
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', String(c === b));
+    });
+    render();
+  });
+
+  AGM.load().then(function (s) {
+    state = s;
+    notice.hidden = !state.sample;
+    if (state.updatedAt) updated.textContent = 'آخر تحديث للبيانات: ' + AGM.dateAr(state.updatedAt);
+    render();
+  });
+})();

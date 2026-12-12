@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة صيدلية أحمد جمال</title>
+<meta name="theme-color" content="#0f7b5f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap dash head-row">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9.5 2h5v7.5H22v5h-7.5V22h-5v-7.5H2v-5h7.5z"/></svg>
+      </span>
+      <div>
+        <h1>لوحة صيدلية أحمد جمال</h1>
+        <p id="updated">إدارة المخزون والأسعار</p>
+      </div>
+    </div>
+    <a class="btn btn-ghost small" href="index.html">المتجر</a>
+  </div>
+</header>
+
+<main class="wrap dash">
+  <div class="notice" id="sampleNotice" hidden>
+    <span>ℹ️</span>
+    <span style="flex:1"><b>في أصناف تجريبية:</b> الأصناف المعلّمة «تجريبي» أسعارها وكمياتها من عندنا للتجربة، مش من مخزنك. استورد قائمتك من الكمبيوتر بعدين امسحها.</span>
+  </div>
+
+  <section class="kpis" id="kpis">
+    <button class="kpi" type="button" data-view="all" aria-pressed="true"><div class="n" id="k-all">0</div><div class="t">كل الأصناف</div></button>
+    <button class="kpi" type="button" data-view="low" data-tone="low" aria-pressed="false"><div class="n" id="k-low">0</div><div class="t">قارب على الخلاص</div></button>
+    <button class="kpi" type="button" data-view="out" data-tone="out" aria-pressed="false"><div class="n" id="k-out">0</div><div class="t">ناقص خلاص</div></button>
+    <button class="kpi" type="button" data-view="need" data-tone="need" aria-pressed="false"><div class="n" id="k-need">0</div><div class="t">محتاج طلب</div></button>
+  </section>
+
+  <section class="toolbar">
+    <div class="searchbox">
+      <input id="search" type="search" placeholder="دوّر على صنف بالاسم…" autocomplete="off">
+      <span class="ico" aria-hidden="true">🔍</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="addBtn" type="button">+ إضافة دواء</button>
+      <button class="btn" id="importBtn" type="button">استيراد إكسل / CSV</button>
+      <button class="btn" id="exportBtn" type="button">تصدير</button>
+    </div>
+  </section>
+
+  <div id="list" class="rows" style="margin-top:12px"></div>
+  <div class="empty" id="empty" hidden>مفيش أصناف في القسم ده.</div>
+
+  <section class="panel">
+    <h2>قائمة الطلب</h2>
+    <p class="hint">كل الأصناف اللي وصلت لحد الطلب أو خلصت، بالكمية المقترحة لكل واحد.</p>
+    <div class="actions">
+      <button class="btn" id="orderBtn" type="button">انسخ قائمة الطلب</button>
+      <button class="btn" id="backupBtn" type="button">نسخة احتياطية (JSON)</button>
+      <button class="btn btn-danger" id="clearSamplesBtn" type="button">امسح الأصناف التجريبية</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>نشر التحديث على الموقع</h2>
+    <p class="hint">التعديلات محفوظة على الجهاز ده لوحده. لما تنشر، الأسعار والمخزون يظهروا لكل اللي يفتحوا الموقع.</p>
+    <details id="ghBox">
+      <summary>إعدادات النشر (GitHub)</summary>
+      <div class="field">
+        <label for="gh-owner">اسم الحساب</label>
+        <input id="gh-owner" value="abdorabe160" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="gh-repo">اسم المستودع</label>
+        <input id="gh-repo" value="ahmed-gamal-pharmacy" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="gh-token">GitHub token (صلاحية كتابة على المستودع)</label>
+        <input id="gh-token" type="password" placeholder="github_pat_…" autocomplete="off">
+      </div>
+      <p class="hint" style="margin-top:8px">التوكن بيتحفظ في المتصفح ده بس، ومش بيتبعت لأي حد غير GitHub.</p>
+    </details>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn btn-primary" id="publishBtn" type="button">انشر التحديث</button>
+      <span id="publishStatus" class="hint" style="margin:0;align-self:center"></span>
+    </div>
+  </section>
+</main>
+
+<!-- تعديل / إضافة -->
+<div class="modal" id="formModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fm-title">
+    <div class="sheet-head">
+      <h2 id="fm-title">إضافة دواء</h2>
+      <button class="x" type="button" id="fm-close" aria-label="إغلاق">✕</button>
+    </div>
+    <form id="medForm">
+      <div class="field">
+        <label for="f-name">اسم الصنف *</label>
+        <input id="f-name" required placeholder="مثال: أوجمنتين 1 جم 14 قرص">
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="f-price">السعر (ج.م) *</label><input id="f-price" inputmode="decimal" required placeholder="0"></div>
+        <div class="field"><label for="f-stock">المخزون</label><input id="f-stock" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="f-min">حد الطلب</label><input id="f-min" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-form">الشكل</label>
+          <select id="f-form">
+            <option value="">—</option>
+            <option>أقراص</option><option>كبسولات</option><option>شراب</option>
+            <option>بخاخ</option><option>مرهم</option><option>قطرة</option><option>لبوس</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-company">الشركة</label><input id="f-company" placeholder="مثال: جلاكسو"></div>
+        <div class="field"><label for="f-barcode">الباركود</label><input id="f-barcode" inputmode="numeric" placeholder="اختياري"></div>
+      </div>
+      <div class="field"><label for="f-scientific">الاسم العلمي / المادة الفعالة</label><input id="f-scientific" placeholder="اختياري"></div>
+      <div class="field"><label for="f-uses">الفايدة / الاستخدام</label><textarea id="f-uses" placeholder="مثال: مسكن وخافض حرارة"></textarea></div>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn btn-primary" type="submit" id="fm-save">حفظ</button>
+        <button class="btn" type="button" id="fm-cancel">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- استيراد -->
+<div class="modal" id="impModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="im-title">
+    <div class="sheet-head">
+      <h2 id="im-title">استيراد قائمة الأدوية</h2>
+      <button class="x" type="button" id="im-close" aria-label="إغلاق">✕</button>
+    </div>
+    <p class="hint">من برنامج الصيدلية: اعمل تصدير Excel أو CSV، وبعدين اختار الملف هنا. لو الملف Excel ومش بيتقرأ، احفظه CSV من إكسل وجرّب تاني.</p>
+    <input type="file" id="impFile" accept=".csv,.txt,.xlsx,.xls,text/csv" style="margin:10px 0;font-size:13px">
+    <div id="impMap" hidden>
+      <p class="hint" id="impSummary"></p>
+      <div class="field-row" id="impFields"></div>
+      <div style="max-height:190px;overflow:auto;margin-top:10px"><table class="imp-table" id="impPreview"></table></div>
+      <div class="field">
+        <label for="impMode">طريقة الاستيراد</label>
+        <select id="impMode">
+          <option value="merge">أضف الجديد وحدّث الموجود بنفس الاسم</option>
+          <option value="replace">استبدل كل الأصناف بالملف ده</option>
+        </select>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-primary" type="button" id="impGo">استورد</button>
+        <button class="btn" type="button" id="impCancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer onerror="window.__noXLSX=1"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

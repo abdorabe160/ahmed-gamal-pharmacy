@@ -1,0 +1,143 @@
+/* صيدلية أحمد جمال — البيانات المشتركة بين المتجر ولوحة الصيدلية */
+window.AGM = (function () {
+  var KEY = 'agm_state_v1';
+  var GHKEY = 'agm_gh_v1';
+
+  function num(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v)
+      .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+      .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+      .replace(/,/g, '')
+      .replace(/[^\d.\-]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[^\w\u0600-\u06FF ]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function money(v) {
+    var n = num(v);
+    var s = (Math.round(n * 100) / 100).toString();
+    return s + ' ج.م';
+  }
+
+  function status(m) {
+    var s = num(m.stock), min = num(m.minStock);
+    if (s <= 0) return 'out';
+    if (s <= min) return 'low';
+    return 'ok';
+  }
+
+  function needQty(m) {
+    var s = num(m.stock), min = num(m.minStock) || 0;
+    var target = min > 0 ? min * 2 : 10;
+    return Math.max(Math.ceil(target - s), 0);
+  }
+
+  function uid() {
+    return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function clean(items) {
+    return (items || []).filter(function (m) { return m && String(m.name || '').trim(); }).map(function (m) {
+      return {
+        id: m.id || uid(),
+        name: String(m.name).trim(),
+        scientific: m.scientific || '',
+        form: m.form || '',
+        company: m.company || '',
+        price: num(m.price),
+        stock: num(m.stock),
+        minStock: num(m.minStock),
+        uses: m.uses || '',
+        barcode: m.barcode || '',
+        sample: m.sample === true,
+        updatedAt: m.updatedAt || null
+      };
+    });
+  }
+
+  function normalizeState(s) {
+    if (!s || typeof s !== 'object') return null;
+    return {
+      items: clean(s.items),
+      sample: s.sample !== false,
+      updatedAt: s.updatedAt || null
+    };
+  }
+
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      return normalizeState(JSON.parse(raw));
+    } catch (e) { return null; }
+  }
+
+  function saveLocal(state) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+    catch (e) { return false; }
+  }
+
+  function clearLocal() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function load() {
+    var local = loadLocal();
+    if (local) return Promise.resolve(local);
+    return fetch('data/medicines.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (s) { return normalizeState(s) || { items: [], sample: true, updatedAt: null }; })
+      .catch(function () { return { items: [], sample: true, updatedAt: null }; });
+  }
+
+  function dateAr(iso) {
+    if (!iso) return '';
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) +
+        ' - ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function ghConfig() {
+    try { return JSON.parse(localStorage.getItem(GHKEY) || '{}'); } catch (e) { return {}; }
+  }
+  function ghSave(cfg) { try { localStorage.setItem(GHKEY, JSON.stringify(cfg)); } catch (e) {} }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  return {
+    KEY: KEY, num: num, norm: norm, money: money, status: status, needQty: needQty,
+    uid: uid, clean: clean, load: load, loadLocal: loadLocal, saveLocal: saveLocal,
+    clearLocal: clearLocal, dateAr: dateAr, esc: esc, ghConfig: ghConfig, ghSave: ghSave, toast: toast
+  };
+})();

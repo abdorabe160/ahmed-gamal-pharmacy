@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صيدلية أحمد جمال | الأسعار والمخزون</title>
+<meta name="description" content="أسعار الأدوية والمخزون وفايدة كل علاج في صيدلية أحمد جمال">
+<meta name="theme-color" content="#0f7b5f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9.5 2h5v7.5H22v5h-7.5V22h-5v-7.5H2v-5h7.5z"/></svg>
+      </span>
+      <div>
+        <h1>صيدلية أحمد جمال</h1>
+        <p>سعر كل دواء، والمخزون، وفايدته</p>
+      </div>
+    </div>
+    <a class="btn btn-ghost small" href="dashboard.html">لوحة الصيدلية</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice" id="sampleNotice" hidden>
+    <span>ℹ️</span>
+    <span><b>بيانات تجريبية:</b> الأسعار والكميات المعروضة هنا للتجربة، وتتغير من لوحة الصيدلية لما تحط أصنافك الحقيقية.</span>
+  </div>
+
+  <div class="searchbox">
+    <input id="search" type="search" inputmode="search" placeholder="دوّر على دواء بالاسم أو الفايدة…" autocomplete="off">
+    <span class="ico" aria-hidden="true">🔍</span>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="تصفية حسب التوفر">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">الكل <span class="n" id="n-all"></span></button>
+    <button class="chip" type="button" data-f="ok" aria-pressed="false">متوفر <span class="n" id="n-ok"></span></button>
+    <button class="chip" type="button" data-f="low" aria-pressed="false">قارب على الخلاص <span class="n" id="n-low"></span></button>
+    <button class="chip" type="button" data-f="out" aria-pressed="false">غير متوفر <span class="n" id="n-out"></span></button>
+  </div>
+
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>مفيش دواء بالاسم ده. جرّب اسم تاني أو امسح البحث.</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>صيدلية أحمد جمال — الأسعار والكميات تتحدث من <a href="dashboard.html">لوحة الصيدلية</a>.</p>
+    <p style="margin-top:6px" id="updated"></p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="sheet-head">
+      <div>
+        <h2 id="m-title"></h2>
+        <p class="sub" id="m-sub" style="font-size:12.5px;color:var(--muted);margin-top:2px"></p>
+      </div>
+      <button class="x" type="button" id="m-close" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="m-badges" style="display:flex;gap:8px;align-items:center;margin-top:8px"></div>
+    <div class="uses-block" id="m-uses"></div>
+    <dl class="kv" id="m-kv"></dl>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
