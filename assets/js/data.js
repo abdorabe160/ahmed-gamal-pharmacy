@@ -60,6 +60,8 @@ window.AGM = (function () {
         uses: m.uses || '',
         barcode: m.barcode || '',
         image: typeof m.image === 'string' ? m.image : '',
+        hash: typeof m.hash === 'string' ? m.hash : '',
+        hashc: typeof m.hashc === 'string' ? m.hashc : '',
         sample: m.sample === true,
         updatedAt: m.updatedAt || null
       };

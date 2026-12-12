@@ -56,6 +56,23 @@
   <div class="empty" id="empty" hidden>مفيش أصناف في القسم ده.</div>
 
   <section class="panel">
+    <h2>صور المنتجات</h2>
+    <p class="hint">اختار صور كتير مرة واحدة. بنحاول نطابق كل صورة بصنف من اسم الملف، وانت تراجع قبل الحفظ. الصور بتتصغر وتتحفظ على الجهاز ده.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="bulkBtn" type="button">ارفع صور كتير مرة واحدة</button>
+    </div>
+    <input type="file" id="bulkFiles" accept="image/*" multiple style="display:none">
+    <div id="bulkReview" hidden>
+      <p class="hint" id="bulkSummary" style="margin:12px 0 8px"></p>
+      <div class="bulk-list" id="bulkList"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="bulkApply" type="button">طبّق الصور على الأصناف</button>
+        <button class="btn" id="bulkCancel" type="button">إلغاء</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
     <h2>قائمة الطلب</h2>
     <p class="hint">كل الأصناف اللي وصلت لحد الطلب أو خلصت، بالكمية المقترحة لكل واحد.</p>
     <div class="actions">
@@ -136,6 +153,11 @@
     </div>
     <p class="hint">من برنامج الصيدلية: اعمل تصدير للملف، ولو طلع Excel افتحه في إكسل واختار «حفظ باسم» ← «CSV UTF-8»، وبعدين اختار ملف الـCSV هنا.</p>
     <input type="file" id="impFile" accept=".csv,.txt,text/csv" style="margin:10px 0;font-size:13px">
+    <div class="field">
+      <label for="impImages">صور الأصناف (اختياري)</label>
+      <input type="file" id="impImages" accept="image/*" multiple style="margin-top:6px;font-size:13px">
+      <p class="hint" style="margin:6px 0 0">لو الملف فيه عمود صورة مكتوب فيه اسم ملف، اختار ملفات الصور هنا وهنطابقها بالاسم. ولو العمود فيه لينك صورة بيبدأ بـ http هنستخدمه زي ما هو.</p>
+    </div>
     <div id="impMap" hidden>
       <p class="hint" id="impSummary"></p>
       <div class="field-row" id="impFields"></div>
@@ -157,6 +179,7 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/art.js"></script>
+<script src="assets/js/scan.js"></script>
 <script src="assets/js/dashboard.js"></script>
 </body>
 </html>

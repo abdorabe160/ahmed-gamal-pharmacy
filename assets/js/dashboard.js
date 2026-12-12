@@ -4,7 +4,8 @@
   var q = '';
   var editingId = null;
   var pendingImage = '';
-  var imp = { rows: null, headers: null, map: null };
+  var imp = { rows: null, headers: null, map: null, images: {} };
+  var bulk = { rows: [] };
 
   function $(id) { return document.getElementById(id); }
   var listEl = $('list'), emptyEl = $('empty'), searchEl = $('search');
@@ -222,17 +223,160 @@
       image: pendingImage || '',
       updatedAt: new Date().toISOString()
     };
-    if (editingId) {
-      var m = byId(editingId);
-      if (m) { for (var k in data) m[k] = data[k]; }
-      AGM.toast('اتحفظ التعديل');
+    var finish = function () {
+      if (editingId) {
+        var m = byId(editingId);
+        if (m) { for (var k in data) m[k] = data[k]; }
+        AGM.toast('اتحفظ التعديل');
+      } else {
+        data.id = AGM.uid();
+        state.items.push(data);
+        AGM.toast('الدواء اتضاف');
+      }
+      closeForm();
+      save();
+    };
+    if (!pendingImage || /^https?:/i.test(pendingImage)) {
+      data.hash = ''; data.hashc = '';
+      finish();
     } else {
-      data.id = AGM.uid();
-      state.items.push(data);
-      AGM.toast('الدواء اتضاف');
+      SCAN.fingerprint(pendingImage).then(function (fp) {
+        data.hash = fp.hash; data.hashc = fp.hashc; finish();
+      }).catch(function () { data.hash = ''; data.hashc = ''; finish(); });
     }
-    closeForm();
+  });
+
+  /* ---------- helpers للصور ---------- */
+  function baseName(fn) {
+    return String(fn == null ? '' : fn).replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').trim();
+  }
+
+  function guessItem(fileName) {
+    var b = AGM.norm(baseName(fileName));
+    var digits = baseName(fileName).replace(/\D/g, '');
+    var best = null, bestScore = 0;
+    state.items.forEach(function (m) {
+      var score = 0;
+      var n = AGM.norm(m.name);
+      var bc = String(m.barcode || '').replace(/\D/g, '');
+      if (digits.length > 7 && bc && bc === digits) score = 100;
+      if (n && b === n) score = Math.max(score, 90);
+      else if (n && b && Math.min(b.length, n.length) >= 4 && (b.indexOf(n) !== -1 || n.indexOf(b) !== -1)) score = Math.max(score, 70);
+      else if (n) {
+        var bt = b.split(' '), nt = n.split(' '), hit = 0;
+        nt.forEach(function (t) { if (t.length > 2 && bt.indexOf(t) !== -1) hit++; });
+        if (nt.length && hit / nt.length >= 0.6) score = Math.max(score, 50 + Math.round(20 * hit / nt.length));
+      }
+      var sn = AGM.norm(m.scientific || '');
+      if (sn && b === sn) score = Math.max(score, 85);
+      if (score > bestScore) { bestScore = score; best = m; }
+    });
+    return bestScore >= 50 ? best : null;
+  }
+
+  function imageStats() {
+    var out = { total: 0, matched: 0, missing: 0, urls: 0 };
+    var i = imp.map.image;
+    if (i == null || !imp.rows) return out;
+    imp.rows.forEach(function (r) {
+      var v = String(r[i] == null ? '' : r[i]).trim();
+      if (!v) return;
+      out.total++;
+      if (/^https?:\/\//i.test(v)) { out.urls++; return; }
+      if (imp.images[AGM.norm(baseName(v))]) out.matched++;
+      else out.missing++;
+    });
+    return out;
+  }
+
+  /* ---------- رفع صور كتير مرة واحدة ---------- */
+  function bulkRender() {
+    var box = $('bulkList');
+    box.textContent = '';
+    var matched = 0, unknown = 0;
+    bulk.rows.forEach(function (row, idx) {
+      if (row.itemId) matched++; else unknown++;
+      var el = document.createElement('div');
+      el.className = 'bulk-item' + (row.itemId ? ' ok' : '');
+      var opts = ['<option value="">— سيبها من غير صورة —</option>'].concat(
+        state.items.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ar'); })
+          .map(function (m) {
+            return '<option value="' + AGM.esc(m.id) + '"' + (m.id === row.itemId ? ' selected' : '') + '>' + AGM.esc(m.name) + '</option>';
+          })
+      ).join('');
+      el.innerHTML =
+        '<div class="bthumb"><img src="' + row.dataUrl + '" alt=""></div>' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="bfile">' + AGM.esc(row.fileName) + (row.guess ? ' · اتطابقت من الاسم' : '') + '</div>' +
+          '<select data-i="' + idx + '">' + opts + '</select>' +
+        '</div>';
+      box.appendChild(el);
+    });
+    box.querySelectorAll('select').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        bulk.rows[parseInt(sel.dataset.i, 10)].itemId = sel.value;
+        bulkRender();
+      });
+    });
+    $('bulkSummary').textContent = bulk.rows.length + ' صورة: ' + matched + ' متطابقة مع صنف' +
+      (unknown ? '، ' + unknown + ' محتاجة تختار لها الصنف' : '') + '. راجع وبعدين اضغط طبّق.';
+    $('bulkReview').hidden = false;
+  }
+
+  function bulkAdd(files) {
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return;
+    var pending = list.length;
+    list.forEach(function (f) {
+      SCAN.compress(f, 720, 0.82).then(function (dataUrl) {
+        return SCAN.fingerprint(dataUrl).then(function (fp) {
+          var g = guessItem(f.name);
+          bulk.rows.push({
+            fileName: f.name, dataUrl: dataUrl, hash: fp.hash, hashc: fp.hashc,
+            itemId: g ? g.id : '', guess: !!g
+          });
+        });
+      }).catch(function () {}).then(function () {
+        pending--;
+        if (pending === 0) {
+          if (!bulk.rows.length) { AGM.toast('مفيش صور اتقرت'); return; }
+          bulkRender();
+        }
+      });
+    });
+  }
+
+  $('bulkBtn').addEventListener('click', function () {
+    bulk = { rows: [] };
+    $('bulkReview').hidden = true;
+    $('bulkFiles').value = '';
+    $('bulkFiles').click();
+  });
+  $('bulkFiles').addEventListener('change', function () {
+    bulkAdd(this.files);
+    this.value = '';
+  });
+  $('bulkCancel').addEventListener('click', function () {
+    bulk = { rows: [] };
+    $('bulkReview').hidden = true;
+  });
+  $('bulkApply').addEventListener('click', function () {
+    var n = 0;
+    bulk.rows.forEach(function (row) {
+      if (!row.itemId) return;
+      var m = byId(row.itemId);
+      if (!m) return;
+      m.image = row.dataUrl;
+      m.hash = row.hash;
+      m.hashc = row.hashc;
+      m.updatedAt = new Date().toISOString();
+      n++;
+    });
+    bulk = { rows: [] };
+    $('bulkReview').hidden = true;
+    if (!n) { AGM.toast('مفيش صورة متطابقة عشان تتحفظ'); return; }
     save();
+    AGM.toast('اتحفظت صور ' + n + ' صنف');
   });
 
   /* ---------- import ---------- */
@@ -284,7 +428,8 @@
     { key: 'company', label: 'الشركة', words: ['الشركة', 'المصنع', 'company', 'brand', 'manufacturer'] },
     { key: 'form', label: 'الشكل', words: ['الشكل', 'شكل الدواء', 'form', 'type'] },
     { key: 'scientific', label: 'الاسم العلمي', words: ['الاسم العلمي', 'المادة الفعالة', 'scientific', 'generic'] },
-    { key: 'barcode', label: 'الباركود', words: ['الباركود', 'باركود', 'barcode', 'ean'] }
+    { key: 'barcode', label: 'الباركود', words: ['الباركود', 'باركود', 'barcode', 'ean'] },
+    { key: 'image', label: 'الصورة (اسم ملف أو لينك)', words: ['صورة', 'صور', 'image', 'photo', 'picture', 'img'] }
   ];
 
   function guessMap(headers) {
@@ -360,12 +505,36 @@
       t.appendChild(tr);
     });
     var nameOk = imp.map.name != null;
-    $('impSummary').textContent = 'الملف فيه ' + imp.rows.length + ' صف بعد العناوين. ' +
+    var msg = 'الملف فيه ' + imp.rows.length + ' صف بعد العناوين. ' +
       (nameOk ? 'اختار الأعمدة الصح وبعدين اضغط استورد.' : 'لازم تحدد عمود اسم الصنف.');
+    var imgStats = imageStats();
+    if (imgStats.total) {
+      msg += ' عمود الصورة: ' + imgStats.total + ' صف — ' + imgStats.matched + ' صورة اتطابقت' +
+        (imgStats.urls ? '، ' + imgStats.urls + ' لينك' : '') +
+        (imgStats.missing ? '، ' + imgStats.missing + ' مش لاقيين ملفها' : '') + '.';
+    }
+    $('impSummary').textContent = msg;
   }
 
+  $('impImages').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files || []);
+    this.value = '';
+    if (!files.length) return;
+    var pending = files.length;
+    files.forEach(function (f) {
+      SCAN.compress(f, 720, 0.82).then(function (dataUrl) {
+        return SCAN.fingerprint(dataUrl).then(function (fp) {
+          imp.images[AGM.norm(baseName(f.name))] = { dataUrl: dataUrl, hash: fp.hash, hashc: fp.hashc };
+        });
+      }).catch(function () {}).then(function () {
+        pending--;
+        if (pending === 0) { renderPreview(); AGM.toast('الصور جاهزة للمطابقة'); }
+      });
+    });
+  });
+
   $('importBtn').addEventListener('click', function () {
-    imp = { rows: null, headers: null, map: null };
+    imp = { rows: null, headers: null, map: null, images: {} };
     $('impFile').value = '';
     $('impMap').hidden = true;
     impModal.hidden = false;
@@ -420,8 +589,15 @@
         var v = r[i];
         return v == null ? '' : v;
       };
+      var iv = String(get('image') || '').trim();
+      var pic = null;
+      if (/^https?:\/\//i.test(iv)) pic = { image: iv, hash: '', hashc: '' };
+      else if (iv) pic = imp.images[AGM.norm(baseName(iv))] || null;
       incoming.push({
         id: AGM.uid(),
+        image: pic ? (pic.image || pic.dataUrl || '') : '',
+        hash: pic ? (pic.hash || '') : '',
+        hashc: pic ? (pic.hashc || '') : '',
         name: nm,
         price: AGM.num(get('price')),
         stock: AGM.num(get('stock')),
@@ -452,6 +628,7 @@
           if (n.form) hit.form = n.form;
           if (n.scientific) hit.scientific = n.scientific;
           if (n.barcode) hit.barcode = n.barcode;
+          if (n.image) { hit.image = n.image; hit.hash = n.hash || ''; hit.hashc = n.hashc || ''; }
           hit.updatedAt = n.updatedAt;
           delete hit.sample;
         } else {

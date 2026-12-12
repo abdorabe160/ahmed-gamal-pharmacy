@@ -183,3 +183,34 @@ footer a{color:var(--green);font-weight:700}
 .imgprev img{width:100%;height:100%;object-fit:cover;display:block}
 .imgprev svg{width:76%;max-height:84%}
 .imgbtns{display:flex;flex-direction:column;gap:6px}
+
+/* ---------- البحث بصورة الدواء ---------- */
+.searchbox.with-scan input{padding-left:56px}
+.scanbtn{position:absolute;inset-inline-start:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;
+  border-radius:12px;border:1px solid var(--line);background:#fff;font-size:17px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;padding:0}
+.scanbtn:hover{background:#f3f7f5}
+.camwrap{border-radius:16px;overflow:hidden;background:#0b1f19;margin:4px 0 10px}
+.camwrap video{width:100%;display:block;max-height:44vh;object-fit:cover}
+.sc-preview{width:100%;max-height:150px;object-fit:contain;border-radius:12px;background:#f3f7f5;display:block;margin:10px 0 4px}
+.sc-row{display:flex;gap:11px;align-items:center;width:100%;text-align:start;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:9px;margin-bottom:8px;cursor:pointer;font-family:inherit}
+.sc-row:hover{background:#f7fbf9;border-color:#cfe7dc}
+.sc-row .rthumb{width:56px;height:56px;border-radius:11px;overflow:hidden;display:grid;place-items:center;
+  flex:0 0 auto;background:linear-gradient(160deg,var(--t1),var(--t2))}
+.sc-row .rthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sc-row .rthumb svg{width:80%;max-height:84%}
+.sc-main{flex:1;min-width:0}
+.sc-main h3{font-size:13.5px;font-weight:800;line-height:1.35}
+.sc-why{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* ---------- رفع صور كتير مرة واحدة ---------- */
+.bulk-list{max-height:280px;overflow:auto;margin-top:4px}
+.bulk-item{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);
+  border-radius:12px;margin-bottom:8px;background:#fff}
+.bulk-item.ok{border-color:#bfe3d4;background:#f6fbf9}
+.bulk-item .bthumb{width:54px;height:54px;border-radius:10px;overflow:hidden;flex:0 0 auto;background:#f3f7f5}
+.bulk-item .bthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.bulk-item .bfile{font-size:11.5px;color:var(--muted);margin-bottom:5px;word-break:break-all}
+.bulk-item select{width:100%;padding:8px 9px;border-radius:9px;border:1px solid var(--line);
+  font-family:inherit;font-size:13px;background:#fff;color:var(--ink)}

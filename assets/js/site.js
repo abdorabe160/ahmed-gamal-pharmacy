@@ -22,6 +22,7 @@
     if (filter !== 'all' && AGM.status(m) !== filter) return false;
     if (!q) return true;
     var hay = AGM.norm([m.name, m.scientific, m.uses, m.company, m.form].join(' '));
+    if (hay.indexOf(q) === -1 && String(m.barcode || '').indexOf(q.replace(/\s/g, '')) !== -1 && q.replace(/\s/g, '')) return true;
     return q.split(' ').every(function (w) { return hay.indexOf(w) !== -1; });
   }
 
@@ -123,6 +124,183 @@
       c.setAttribute('aria-pressed', String(c === b));
     });
     render();
+  });
+
+
+  /* ---------- البحث بصورة الدواء (باركود + مطابقة شكل) ---------- */
+  var scanModal = document.getElementById('scanModal');
+  var scVideo = document.getElementById('sc-video');
+  var scWrap = document.getElementById('sc-camwrap');
+  var scResults = document.getElementById('sc-results');
+  var scHint = document.getElementById('sc-hint');
+  var scTimer = null, scStream = null;
+  var SC_HINT = 'قرّب الكاميرا على الباركود أو على علبة الدواء. الصورة بتتحلل على الموبايل ومش بتتبعت لأي مكان.';
+
+  function scOpen() {
+    scResults.textContent = '';
+    scHint.textContent = SC_HINT;
+    scanModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    startCam();
+  }
+  function scClose() {
+    stopCam();
+    scanModal.hidden = true;
+    document.body.style.overflow = '';
+    scResults.textContent = '';
+    scHint.textContent = SC_HINT;
+  }
+  function stopCam() {
+    if (scTimer) { clearInterval(scTimer); scTimer = null; }
+    if (scStream) {
+      scStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      scStream = null;
+    }
+    if (scVideo) scVideo.srcObject = null;
+    if (scWrap) scWrap.hidden = true;
+  }
+  function startCam() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      scHint.textContent = 'المتصفح ده مش بيفتح الكاميرا من هنا. ارفع صورة من الجهاز وهنقراها.';
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    }).then(function (st) {
+      scStream = st;
+      scVideo.srcObject = st;
+      scWrap.hidden = false;
+      return scVideo.play();
+    }).then(function () {
+      scTimer = setInterval(function () {
+        var c = frame();
+        if (!c) return;
+        SCAN.decodeBarcode(c).then(function (res) {
+          if (!res) return;
+          var m = byCode(res.code);
+          if (m) { stopCam(); hitBarcode(m, res.code); }
+          else if (scHint) scHint.textContent = 'الباركود ' + res.code + ' مش موجود في قائمة الصيدلية.';
+        }).catch(function () {});
+      }, 900);
+    }).catch(function () {
+      scWrap.hidden = true;
+      scHint.textContent = 'مش قادر أفتح الكاميرا من هنا. ارفع صورة من الجهاز وهنقراها.';
+    });
+  }
+  function frame() {
+    var w = scVideo.videoWidth, h = scVideo.videoHeight;
+    if (!w || !h) return null;
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(scVideo, 0, 0, w, h);
+    return c;
+  }
+  function byCode(code) {
+    var digits = String(code || '').replace(/\D/g, '');
+    if (!digits) return null;
+    for (var i = 0; i < state.items.length; i++) {
+      var b = String(state.items[i].barcode || '').replace(/\D/g, '');
+      if (b && b === digits) return state.items[i];
+    }
+    return null;
+  }
+  function scRow(m, why) {
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'sc-row';
+    el.innerHTML =
+      '<div class="rthumb" style="' + ART.style(m.form) + '">' + ART.inner(m) + '</div>' +
+      '<div class="sc-main"><h3>' + AGM.esc(m.name) + '</h3>' +
+      '<p class="meta">' + AGM.esc([m.form, m.company].filter(Boolean).join(' · ') || '—') + '</p>' +
+      '<p class="sc-why">' + AGM.esc(why) + '</p></div>' +
+      '<span class="price" style="font-size:14px">' + AGM.esc(AGM.money(m.price)) + '</span>';
+    el.addEventListener('click', function () { scClose(); openModal(m); });
+    return el;
+  }
+  function scShow(rows, note) {
+    scResults.textContent = '';
+    var p = document.createElement('p');
+    p.className = 'hint';
+    p.style.margin = '10px 0 8px';
+    p.textContent = note;
+    scResults.appendChild(p);
+    rows.forEach(function (r) { scResults.appendChild(r); });
+  }
+  function hitBarcode(m, code) {
+    scShow([scRow(m, 'الباركود طابق: ' + code)], 'لقيناه بالباركود بالظبط. دوس على الصنف تشوف تفاصيله.');
+  }
+  function rankByShape(source) {
+    return SCAN.fingerprint(source).then(function (fp) {
+      var scored = [];
+      state.items.forEach(function (m) {
+        if (!m.hash && !m.hashc) return;
+        scored.push({ m: m, d: SCAN.itemDistance(m, fp) });
+      });
+      scored.sort(function (a, b) { return a.d - b.d; });
+      var out = [];
+      for (var i = 0; i < scored.length && i < 3; i++) {
+        if (scored[i].d > 12) break;
+        var strong = scored[i].d <= 6;
+        if (i > 0 && !strong) break;
+        out.push({ m: scored[i].m, d: scored[i].d });
+      }
+      return out;
+    });
+  }
+  function searchSource(source) {
+    scHint.textContent = 'بندوّر…';
+    scResults.textContent = '';
+    SCAN.decodeBarcode(source).then(function (res) {
+      if (res) {
+        var m = byCode(res.code);
+        if (m) { scHint.textContent = SC_HINT; hitBarcode(m, res.code); return; }
+      }
+      return rankByShape(source).then(function (list) {
+        scHint.textContent = SC_HINT;
+        if (!list.length) {
+          var noPhoto = state.items.filter(function (m) { return m.hash || m.hashc; }).length;
+          scShow([], noPhoto
+            ? 'مفيش تطابق واثق. جرّب تقرّب الكاميرا على الباركود، أو اكتب الاسم في البحث.'
+            : 'مفيش أصناف عندها صور لسه، فمش ممكن نطابق الشكل. اكتب الاسم أو امسح الباركود.');
+          return;
+        }
+        var rows = list.map(function (x) {
+          return scRow(x.m, x.d <= 6 ? 'الشكل قريب جدًا' : 'الشكل قريب — راجع الاسم قبل ما تعتمد');
+        });
+        scShow(rows, 'شكل العلبة بيشبه الأصناف دي. راجع الاسم بنفسك قبل ما تعتمد.');
+      });
+    }).catch(function () {
+      scHint.textContent = 'مش قادر أقرا الصورة دي. جرّب صورة أوضح.';
+    });
+  }
+
+  document.getElementById('scanBtn').addEventListener('click', scOpen);
+  document.getElementById('sc-close').addEventListener('click', scClose);
+  document.getElementById('sc-stop').addEventListener('click', function () { stopCam(); scHint.textContent = 'الكاميرا اتقفلت. تقدر ترفع صورة من الجهاز.'; });
+  scanModal.addEventListener('click', function (e) { if (e.target === scanModal) scClose(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !scanModal.hidden) scClose(); });
+  document.getElementById('sc-shot').addEventListener('click', function () {
+    var c = frame();
+    if (!c) { scHint.textContent = 'الكاميرا مش شغالة. ارفع صورة من الجهاز.'; return; }
+    stopCam();
+    searchSource(c);
+  });
+  document.getElementById('sc-file').addEventListener('click', function () { document.getElementById('sc-fileinput').click(); });
+  document.getElementById('sc-fileinput').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (!f) return;
+    stopCam();
+    SCAN.compress(f, 900, 0.85).then(function (dataUrl) {
+      var img = document.createElement('img');
+      img.className = 'sc-preview';
+      img.src = dataUrl;
+      img.alt = 'الصورة اللي بتدور بيها';
+      scResults.textContent = '';
+      scResults.appendChild(img);
+      searchSource(dataUrl);
+    }).catch(function () { scHint.textContent = 'الملف ده مش صورة.'; });
   });
 
   AGM.load().then(function (s) {
