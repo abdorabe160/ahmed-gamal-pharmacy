@@ -12,7 +12,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/6034324/photo-image-public-domain-covid-doctor",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/tab-blister.jpg"
   },
   "tab-white": {
    "file": "assets/img/demo/tab-white.jpg",
@@ -22,7 +23,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/5924776/photo-image-background-public-domain-medicine",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/tab-white.jpg"
   },
   "tab-grey": {
    "file": "assets/img/demo/tab-grey.jpg",
@@ -32,7 +34,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.flickr.com/photos/135396164@N05/29010501896",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/tab-grey.jpg"
   },
   "tab-leaf": {
    "file": "assets/img/demo/tab-leaf.jpg",
@@ -42,7 +45,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/5903465/photo-image-background-public-domain-medicine",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/tab-leaf.jpg"
   },
   "tab-loose": {
    "file": "assets/img/demo/tab-loose.jpg",
@@ -52,7 +56,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/5903663/scattered-pills-free-public-domain-cc0-photo",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/tab-loose.jpg"
   },
   "cap-blister": {
    "file": "assets/img/demo/cap-blister.jpg",
@@ -62,7 +67,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/6017444/photo-image-public-domain-covid-doctor",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/cap-blister.jpg"
   },
   "cap-color": {
    "file": "assets/img/demo/cap-color.jpg",
@@ -72,7 +78,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/5969768/medicine-drugs-capsules",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/cap-color.jpg"
   },
   "cap-softgel": {
    "file": "assets/img/demo/cap-softgel.jpg",
@@ -82,7 +89,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://stocksnap.io/photo/pills-capsules-KB4HNNXYGX",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/cap-softgel.jpg"
   },
   "syr-bottle": {
    "file": "assets/img/demo/syr-bottle.jpg",
@@ -92,7 +100,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/5940786/free-public-domain-cc0-photo",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/syr-bottle.jpg"
   },
   "drp": {
    "file": "assets/img/demo/drp.jpg",
@@ -102,7 +111,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/11515770/dropper-bottle-blank-retro-label",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/drp.jpg"
   },
   "drp-three": {
    "file": "assets/img/demo/drp-three.jpg",
@@ -112,7 +122,8 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/11515788/bottles-beard-oil-blank-label",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/drp-three.jpg"
   },
   "inh": {
    "file": "assets/img/demo/inh.jpg",
@@ -122,7 +133,9 @@
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/5927094/photo-image-public-domain-blue",
-   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة."
+   "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية في الصورة.",
+   "thumb": "assets/img/demo/t/inh.jpg"
   }
- }
+ },
+ "thumbs": "نسخة مصغّرة (عرض 400 بكسل) في assets/img/demo/t للعرض في الشبكة، والصورة الأصلية تفضل زي ما هي."
 }

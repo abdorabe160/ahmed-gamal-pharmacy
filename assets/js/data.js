@@ -131,7 +131,7 @@ window.AGM = (function () {
     if (!m) return '';
     if (m.image) return m.image;
     var info = demoInfo(m);
-    return info && info.file ? info.file : '';
+    return info ? (info.thumb || info.file || '') : '';
   }
 
   function hasPhoto(m) { return !!photoSrc(m); }

@@ -65,6 +65,7 @@ img{max-width:100%}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .logo{display:grid;place-items:center;flex:0 0 auto}
 .logo svg{width:32px;height:32px;display:block;color:var(--green)}
+.logo img{width:32px;height:32px;display:block;object-fit:contain}
 .brand h1{
   font-size:var(--fs-md);font-weight:800;line-height:1.35;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -378,3 +379,7 @@ summary{cursor:pointer;font-size:var(--fs-xs);font-weight:700}
 
 /* آخر تحديث: سطر هادي تحت التنبيه، بعيد عن اسم الصيدلية */
 .dash-meta{font-size:var(--fs-2xs);color:var(--muted);margin:var(--sp-3) 0 0}
+
+/* credit for the licensed emblem and demo photos */
+.logo-credit{font-size:var(--fs-2xs);color:var(--muted);text-align:center;padding:0 0 var(--sp-4);line-height:1.7}
+.logo-credit a{color:var(--muted);text-decoration:underline}
