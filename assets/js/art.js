@@ -4,8 +4,59 @@ window.ART = (function () {
     'أقراص': ['#e9f7f0', '#cfeadd'],
     'كبسولات': ['#fdf3e0', '#f7e3bd'],
     'شراب': ['#fdece6', '#f8d8cb'],
-    'بخاخ': ['#e8f1fb', '#d1e4f7'],
-    'مرهم': ['#f1ecfb', '#e2d8f5'],
+    'بخاخ':
+      '<ellipse cx="60" cy="103" rx="26" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="53" y="14" width="18" height="30" rx="6" fill="#8fb6d6"/>' +
+      '<rect x="55" y="9" width="14" height="7" rx="3" fill="#6fa8cf"/>' +
+      '<rect x="46" y="42" width="32" height="52" rx="12" fill="#ffffff" stroke="#8fb6d6" stroke-width="3"/>' +
+      '<rect x="24" y="74" width="26" height="17" rx="7" fill="#eef5fc" stroke="#8fb6d6" stroke-width="3"/>' +
+      '<path d="M28 82h5" stroke="#8fb6d6" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="50" y="52" width="24" height="14" rx="4" fill="#f4f9fd" stroke="#c9dcee" stroke-width="2"/>' +
+      '<circle cx="90" cy="32" r="3" fill="#8fb6d6"/><circle cx="97" cy="43" r="2.4" fill="#8fb6d6"/><circle cx="88" cy="47" r="2.2" fill="#8fb6d6"/>',
+    'قطرة': ['#e4f5f4', '#ccebe9'],
+    'لبوس': ['#edf1f7', '#dbe3ef'],
+    'أخرى': ['#eef4f1', '#dde9e3']
+  };
+
+  var DRAW = {
+    'أقراص':
+      '<ellipse cx="60" cy="103" rx="34" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<circle cx="45" cy="66" r="30" fill="#ffffff" stroke="#79b8a0" stroke-width="3"/>' +
+      '<path d="M31 66h28" stroke="#79b8a0" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M31 57a17 17 0 0 1 10-9" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".95"/>' +
+      '<circle cx="85" cy="41" r="18" fill="#d6f0e5" stroke="#79b8a0" stroke-width="3"/>' +
+      '<path d="M74 36a13 13 0 0 1 8-4" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>',
+    'كبسولات':
+      '<ellipse cx="60" cy="102" rx="30" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<g transform="rotate(-24 60 62)">' +
+      '<rect x="22" y="45" width="76" height="34" rx="17" fill="#ffffff" stroke="#cfa752" stroke-width="3"/>' +
+      '<path d="M39 45h22v34H39a17 17 0 0 1 0-34z" fill="#f0bd5e"/>' +
+      '<path d="M61 48v28" stroke="#cfa752" stroke-width="2.6"/>' +
+      '<path d="M33 55a12 12 0 0 1 7-6" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>' +
+      '</g>',
+    'شراب':
+      '<ellipse cx="60" cy="103" rx="28" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="50" y="17" width="20" height="12" rx="4" fill="#dd7f5f"/>' +
+      '<rect x="54" y="27" width="12" height="9" fill="#f6d8cd"/>' +
+      '<rect x="40" y="34" width="40" height="65" rx="13" fill="#ffffff" stroke="#cf9b86" stroke-width="3"/>' +
+      '<path d="M43 73h34v13a13 13 0 0 1-13 13H56a13 13 0 0 1-13-13V73z" fill="#f4a98c"/>' +
+      '<rect x="47" y="50" width="26" height="19" rx="4" fill="#ffffff" stroke="#e6c8bb" stroke-width="2"/>' +
+      '<path d="M52 58h16M52 63h10" stroke="#e2bfb1" stroke-width="2" stroke-linecap="round"/>',
+    'بخاخ':
+      '<ellipse cx="60" cy="103" rx="26" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="44" y="33" width="30" height="58" rx="14" fill="#ffffff" stroke="#8fb6d6" stroke-width="3"/>' +
+      '<rect x="50" y="17" width="18" height="15" rx="5" fill="#6fa8cf"/>' +
+      '<path d="M44 60H33a8 8 0 0 0-8 8v7a8 8 0 0 0 8 8h11" fill="#eaf3fc" stroke="#8fb6d6" stroke-width="3"/>' +
+      '<rect x="49" y="42" width="20" height="16" rx="4" fill="#f4f9fd" stroke="#c9dcee" stroke-width="2"/>' +
+      '<circle cx="88" cy="36" r="3" fill="#8fb6d6"/><circle cx="97" cy="46" r="2.4" fill="#8fb6d6"/><circle cx="86" cy="52" r="2.2" fill="#8fb6d6"/>',
+    'مرهم':
+      '<ellipse cx="60" cy="103" rx="26" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="47" y="13" width="26" height="15" rx="4" fill="#a98fd6"/>' +
+      '<rect x="53" y="28" width="14" height="9" fill="#c3b1e6"/>' +
+      '<path d="M50 36h20l3 50H47z" fill="#ffffff" stroke="#b9a6d8" stroke-width="3"/>' +
+      '<rect x="47" y="85" width="26" height="9" rx="2" fill="#f2edfb" stroke="#b9a6d8" stroke-width="2.4"/>' +
+      '<rect x="51" y="50" width="18" height="18" rx="3" fill="#f8f5fd" stroke="#ddd1f0" stroke-width="2"/>' +
+      '<path d="M55 59h10M55 63h7" stroke="#e2d8f2" stroke-width="2" stroke-linecap="round"/>',
     'قطرة': ['#e4f5f4', '#ccebe9'],
     'لبوس': ['#edf1f7', '#dbe3ef'],
     'أخرى': ['#eef4f1', '#dde9e3']
