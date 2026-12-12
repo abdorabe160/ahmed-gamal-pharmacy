@@ -617,7 +617,7 @@
       try {
         handleRows(parseDelimited(decodeBytes(reader.result)));
       } catch (e) {
-        AGM.toast('مش قادر أقرا الملف ده');
+        AGM.toast('مش قادر أقرأ الملف ده');
       }
     };
     reader.readAsArrayBuffer(f);
