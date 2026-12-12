@@ -78,7 +78,7 @@
   "p06": {
    "file": "assets/img/demo/p06.jpg",
    "thumb": "assets/img/demo/t/p06.jpg",
-   "form": "أقراص",
+   "form": "كبسولات",
    "presentation": "strip",
    "title": "Pills & drugs, healthcare photo",
    "author": "غير معروف",
@@ -86,8 +86,8 @@
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "source": "https://www.rawpixel.com/image/6017444/photo-image-public-domain-covid-doctor",
    "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية.",
-   "depicts": "tablet_blister_oblong",
-   "depictsAr": "شريط أقراص مستطيلة"
+   "depicts": "capsule_blister",
+   "depictsAr": "شريط كبسولات"
   },
   "p07": {
    "file": "assets/img/demo/p07.jpg",
@@ -120,7 +120,7 @@
   "p09": {
    "file": "assets/img/demo/p09.jpg",
    "thumb": "assets/img/demo/t/p09.jpg",
-   "form": "أقراص",
+   "form": "كبسولات",
    "presentation": "strip",
    "title": "Magic Pills",
    "author": "Jonathan Silverberg",
@@ -128,8 +128,8 @@
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
    "source": "https://www.flickr.com/photos/53011234@N00/9194590737",
    "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية.",
-   "depicts": "tablet_bottle",
-   "depictsAr": "برطمان/زجاجة أقراص"
+   "depicts": "capsule_bottle",
+   "depictsAr": "زجاجة كبسولات"
   },
   "p10": {
    "file": "assets/img/demo/p10.jpg",
@@ -232,7 +232,7 @@
   "p17": {
    "file": "assets/img/demo/p17.jpg",
    "thumb": "assets/img/demo/t/p17.jpg",
-   "form": "أقراص",
+   "form": "كبسولات",
    "presentation": "loose",
    "title": "Keeping Healthy - 21st Century Style",
    "author": "YuMaNuMa",
@@ -240,8 +240,8 @@
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
    "source": "https://www.flickr.com/photos/57994656@N05/5581382256",
    "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية.",
-   "depicts": "tablet_loose_oblong",
-   "depictsAr": "أقراص مستطيلة سايبة"
+   "depicts": "softgel_loose",
+   "depictsAr": "كبسولات جيلاتينية (سوفت جيل)"
   },
   "p18": {
    "file": "assets/img/demo/p18.jpg",
@@ -274,7 +274,7 @@
   "p20": {
    "file": "assets/img/demo/p20.jpg",
    "thumb": "assets/img/demo/t/p20.jpg",
-   "form": "أقراص",
+   "form": "كبسولات",
    "presentation": "loose",
    "title": "A man's hand full of white pills",
    "author": "Ivan Radic",
@@ -282,8 +282,8 @@
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
    "source": "https://www.flickr.com/photos/26344495@N05/50697629278",
    "note": "صورة توضيحية للشكل الدوائي، مش علبة صنف. مفيش ماركة ولا كتابة تجارية.",
-   "depicts": "tablet_loose_round",
-   "depictsAr": "أقراص مستديرة سايبة"
+   "depicts": "capsule_loose",
+   "depictsAr": "كبسولات سايبة"
   },
   "p21": {
    "file": "assets/img/demo/p21.jpg",
@@ -946,9 +946,9 @@
   "p68": {
    "file": "assets/img/demo/p68.jpg",
    "thumb": "assets/img/demo/t/p68.jpg",
-   "form": "أقراص",
+   "form": "كبسولات",
    "presentation": "",
-   "depicts": "tablet_loose_round",
+   "depicts": "capsule_loose",
    "depictsAr": "",
    "title": "Pills & drugs, healthcare photo",
    "author": "غير معروف",
