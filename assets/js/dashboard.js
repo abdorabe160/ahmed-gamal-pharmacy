@@ -87,16 +87,11 @@
     $('k-low').textContent = c.low;
     $('k-out').textContent = c.out;
     $('k-need').textContent = c.need;
-    if ($('c-photo')) $('c-photo').textContent = c.photo;
-    if ($('c-nophoto')) $('c-nophoto').textContent = c.nophoto;
 
     $('sampleNotice').hidden = !state.items.some(function (m) { return !!m.sample; });
     $('updated').textContent = state.updatedAt ? 'آخر تحديث: ' + AGM.dateAr(state.updatedAt) : 'إدارة المخزون والأسعار';
 
     Array.prototype.forEach.call(document.querySelectorAll('.kpi'), function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.view === view));
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('#photoChips .chip'), function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.view === view));
     });
 
@@ -174,16 +169,6 @@
       if (!b) return;
       var m = byId(b.dataset.miss);
       if (m) openForm(m);
-    });
-  }
-
-  var photoChips = $('photoChips');
-  if (photoChips) {
-    photoChips.addEventListener('click', function (e) {
-      var b = e.target.closest('.chip');
-      if (!b) return;
-      view = view === b.dataset.view ? 'all' : b.dataset.view;
-      render();
     });
   }
 

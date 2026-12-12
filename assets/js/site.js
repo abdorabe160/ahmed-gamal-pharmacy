@@ -4,23 +4,26 @@
   var countEl = document.getElementById('count');
   var search = document.getElementById('search');
   var chips = document.getElementById('chips');
+  var catsEl = document.getElementById('cats');
+  var footCats = document.getElementById('footCats');
   var modal = document.getElementById('modal');
   var notice = document.getElementById('sampleNotice');
   var updated = document.getElementById('updated');
   var LABELS = { ok: 'متوفر', low: 'قارب على الخلاص', out: 'غير متوفر' };
   var state = { items: [], sample: true, updatedAt: null };
   var filter = 'all';
+  var cat = 'all';
   var q = '';
 
   function stockText(m, st) {
-    if (st === 'out') return 'خلص من المخزن';
-    if (st === 'low') return 'باقي ' + AGM.num(m.stock) + ' علبة';
-    return 'متوفر ' + AGM.num(m.stock) + ' علبة';
+    if (st === 'out') return 'خلص';
+    if (st === 'low') return 'باقي ' + AGM.num(m.stock);
+    return 'متوفر ' + AGM.num(m.stock);
   }
 
   function matches(m) {
-    if (filter === 'photo') { if (!AGM.hasPhoto(m)) return false; }
-    else if (filter !== 'all' && AGM.status(m) !== filter) return false;
+    if (cat !== 'all' && (m.form || '') !== cat) return false;
+    if (filter !== 'all' && AGM.status(m) !== filter) return false;
     if (!q) return true;
     var hay = AGM.norm([m.name, m.scientific, m.uses, m.company, m.form].join(' '));
     if (hay.indexOf(q) === -1 && String(m.barcode || '').indexOf(q.replace(/\s/g, '')) !== -1 && q.replace(/\s/g, '')) return true;
@@ -35,9 +38,8 @@
     el.className = 'card';
     el.innerHTML =
       '<div class="thumb" style="' + ART.style(m.form) + '">' + ART.inner(m) +
-        '<span class="badge ' + st + '">' + LABELS[st] + '</span>' +
-        (m.sample ? '<span class="tag">تجريبي</span>' : '') +
-        (AGM.isDemo(m) ? '<span class="tag demo">صورة توضيحية</span>' : '') +
+        (m.sample ? '<span class="tag tag-demo">تجريبي</span>' : '') +
+        (AGM.isDemo(m) ? '<span class="tag tag-photo">صورة توضيحية</span>' : '') +
       '</div>' +
       '<div class="body">' +
         '<h3>' + AGM.esc(m.name) + '</h3>' +
@@ -53,12 +55,61 @@
   }
 
   function counts() {
-    var c = { all: state.items.length, ok: 0, low: 0, out: 0, photo: 0 };
-    state.items.forEach(function (m) {
-      c[AGM.status(m)]++;
-      if (AGM.hasPhoto(m)) c.photo++;
-    });
+    var c = { all: state.items.length, ok: 0, low: 0, out: 0 };
+    state.items.forEach(function (m) { c[AGM.status(m)]++; });
     return c;
+  }
+
+  function catList() {
+    var seen = {}, list = [];
+    state.items.forEach(function (m) {
+      var f = (m.form || '').trim();
+      if (!f) return;
+      if (!seen[f]) { seen[f] = 0; list.push(f); }
+      seen[f]++;
+    });
+    list.sort(function (a, b) { return seen[b] - seen[a] || a.localeCompare(b, 'ar'); });
+    return list.map(function (f) { return { name: f, n: seen[f] }; });
+  }
+
+  function renderCats() {
+    var list = catList();
+    catsEl.textContent = '';
+    footCats.textContent = '';
+
+    var all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'cat';
+    all.dataset.cat = 'all';
+    all.textContent = 'كل الأصناف';
+    all.setAttribute('aria-pressed', String(cat === 'all'));
+    catsEl.appendChild(all);
+
+    list.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cat';
+      b.dataset.cat = c.name;
+      b.textContent = c.name + ' ' + c.n;
+      b.setAttribute('aria-pressed', String(cat === c.name));
+      catsEl.appendChild(b);
+
+      var li = document.createElement('li');
+      var fb = document.createElement('button');
+      fb.type = 'button';
+      fb.dataset.cat = c.name;
+      fb.textContent = c.name + ' (' + c.n + ')';
+      li.appendChild(fb);
+      footCats.appendChild(li);
+    });
+  }
+
+  function setCat(name) {
+    cat = name;
+    Array.prototype.forEach.call(document.querySelectorAll('.cat'), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.cat === cat));
+    });
+    render();
   }
 
   function render() {
@@ -67,7 +118,6 @@
     document.getElementById('n-ok').textContent = c.ok;
     document.getElementById('n-low').textContent = c.low;
     document.getElementById('n-out').textContent = c.out;
-    document.getElementById('n-photo').textContent = c.photo;
 
     var list = state.items.filter(matches).sort(function (a, b) {
       var order = { out: 0, low: 1, ok: 2 };
@@ -78,8 +128,8 @@
     grid.textContent = '';
     list.forEach(function (m) { grid.appendChild(card(m)); });
     empty.hidden = list.length > 0;
-    empty.textContent = filter === 'photo'
-      ? 'مفيش أصناف عليها صور لسه. الأصناف اللي من غير صورة بتظهر برسمة الشكل.'
+    empty.textContent = (cat !== 'all' && !q)
+      ? 'مفيش أصناف في القسم ده.'
       : 'مفيش دواء بالاسم ده. جرّب اسم تاني أو امسح البحث.';
     countEl.textContent = list.length + ' صنف' + (list.length !== state.items.length ? ' من ' + state.items.length : '');
   }
@@ -147,12 +197,25 @@
     render();
   });
 
+  catsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.cat');
+    if (!b) return;
+    setCat(b.dataset.cat);
+  });
+
+  footCats.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    setCat(b.dataset.cat);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   Promise.all([AGM.load(), AGM.loadDemo()]).then(function (all) {
     var s = all[0];
     state = s;
     notice.hidden = !state.sample;
     if (state.updatedAt) updated.textContent = 'آخر تحديث للبيانات: ' + AGM.dateAr(state.updatedAt);
+    renderCats();
     render();
   });
 })();
