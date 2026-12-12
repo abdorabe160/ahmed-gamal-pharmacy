@@ -126,7 +126,8 @@ window.ART = (function () {
 
   function svg(form) {
     var body = DRAW[form] || DRAW['أخرى'];
-    return '<svg viewBox="8 2 104 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + body + '</svg>';
+    return '<svg viewBox="8 2 104 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<g transform="translate(-6,-6) scale(1.12)">' + body + '</g></svg>';
   }
 
   function inner(m) {
