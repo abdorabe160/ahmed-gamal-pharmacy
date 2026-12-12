@@ -70,7 +70,7 @@ button{font-family:inherit}
 .card:hover{box-shadow:0 12px 28px rgba(12,60,45,.11);transform:translateY(-2px);border-color:#cfe3dc}
 .thumb{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;display:grid;place-items:center;
   background:radial-gradient(130% 120% at 50% -10%,var(--t2,#e2ebe4),var(--t1,#f0f4f1))}
-.thumb svg{width:60%;height:auto;max-height:84%}
+.thumb svg{width:66%;height:auto;max-height:88%}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .badge{position:absolute;top:9px;inset-inline-start:9px;box-shadow:0 2px 6px rgba(15,45,35,.12)}
 .thumb .tag{position:absolute;top:9px;inset-inline-end:9px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;
@@ -165,7 +165,7 @@ footer a{color:var(--green);font-weight:700}
 /* detail sheet image */
 .sheet-img{aspect-ratio:16/9;border-radius:16px;overflow:hidden;display:grid;place-items:center;margin-bottom:14px;
   background:radial-gradient(130% 120% at 50% -10%,var(--t2,#e2ebe4),var(--t1,#f0f4f1))}
-.sheet-img svg{width:42%;max-height:88%}
+.sheet-img svg{width:46%;max-height:92%}
 .sheet-img img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* dashboard rows */
@@ -173,7 +173,7 @@ footer a{color:var(--green);font-weight:700}
 .rmain{flex:1;min-width:0}
 .rthumb{width:56px;height:56px;border-radius:14px;flex:0 0 auto;overflow:hidden;display:grid;place-items:center;
   background:radial-gradient(130% 120% at 50% -10%,var(--t2,#e2ebe4),var(--t1,#f0f4f1))}
-.rthumb svg{width:72%;max-height:82%}
+.rthumb svg{width:78%;max-height:86%}
 .rthumb img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* form image field */
@@ -181,5 +181,5 @@ footer a{color:var(--green);font-weight:700}
 .imgprev{width:74px;height:74px;border-radius:14px;overflow:hidden;display:grid;place-items:center;flex:0 0 auto;
   border:1px solid var(--line);background:radial-gradient(130% 120% at 50% -10%,var(--t2,#e2ebe4),var(--t1,#f0f4f1))}
 .imgprev img{width:100%;height:100%;object-fit:cover;display:block}
-.imgprev svg{width:70%;max-height:80%}
+.imgprev svg{width:76%;max-height:84%}
 .imgbtns{display:flex;flex-direction:column;gap:6px}

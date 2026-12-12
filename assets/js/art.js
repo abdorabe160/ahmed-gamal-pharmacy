@@ -1,74 +1,74 @@
 /* رسومات الأشكال الدوائية — SVG مرسوم هنا، مفيش صور من النت ولا صور شركات */
 window.ART = (function () {
   var TINTS = {
-    'أقراص': ['#eaf7f1', '#d3efe3'],
-    'كبسولات': ['#fdf4e3', '#f8e6c4'],
-    'شراب': ['#fdeee9', '#f9dcd1'],
-    'بخاخ': ['#e9f2fb', '#d5e6f7'],
-    'مرهم': ['#f2eefb', '#e5ddf6'],
-    'قطرة': ['#e6f6f5', '#d2eeec'],
-    'لبوس': ['#eef2f7', '#dfe6ef'],
-    'أخرى': ['#f0f4f1', '#e2ebe4']
+    'أقراص': ['#e9f7f0', '#cfeadd'],
+    'كبسولات': ['#fdf3e0', '#f7e3bd'],
+    'شراب': ['#fdece6', '#f8d8cb'],
+    'بخاخ': ['#e8f1fb', '#d1e4f7'],
+    'مرهم': ['#f1ecfb', '#e2d8f5'],
+    'قطرة': ['#e4f5f4', '#ccebe9'],
+    'لبوس': ['#edf1f7', '#dbe3ef'],
+    'أخرى': ['#eef4f1', '#dde9e3']
   };
 
   var DRAW = {
     'أقراص':
-      '<ellipse cx="60" cy="102" rx="30" ry="5" fill="#0f2b22" opacity=".07"/>' +
-      '<circle cx="47" cy="69" r="26" fill="#ffffff" stroke="#c2e0d3" stroke-width="2"/>' +
-      '<path d="M35 69h24" stroke="#c2e0d3" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="M33 60a15 15 0 0 1 9-8" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".95"/>' +
-      '<circle cx="80" cy="49" r="17" fill="#eef9f3" stroke="#b6dbcd" stroke-width="2"/>' +
-      '<path d="M70 44a12 12 0 0 1 7-4" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".9"/>',
+      '<ellipse cx="60" cy="103" rx="34" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<circle cx="45" cy="66" r="30" fill="#ffffff" stroke="#79b8a0" stroke-width="3"/>' +
+      '<path d="M31 66h28" stroke="#79b8a0" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M31 57a17 17 0 0 1 10-9" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".95"/>' +
+      '<circle cx="85" cy="41" r="18" fill="#d6f0e5" stroke="#79b8a0" stroke-width="3"/>' +
+      '<path d="M74 36a13 13 0 0 1 8-4" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>',
     'كبسولات':
-      '<ellipse cx="60" cy="100" rx="28" ry="5" fill="#0f2b22" opacity=".07"/>' +
-      '<g transform="rotate(-26 60 62)">' +
-      '<rect x="27" y="48" width="66" height="28" rx="14" fill="#ffffff" stroke="#e6d2a6" stroke-width="2"/>' +
-      '<path d="M41 48h18v28H41a14 14 0 0 1 0-28z" fill="#f3c877"/>' +
-      '<path d="M59 50v24" stroke="#e6d2a6" stroke-width="2"/>' +
-      '<path d="M36 55a10 10 0 0 1 6-5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".85"/>' +
+      '<ellipse cx="60" cy="102" rx="30" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<g transform="rotate(-24 60 62)">' +
+      '<rect x="22" y="45" width="76" height="34" rx="17" fill="#ffffff" stroke="#cfa752" stroke-width="3"/>' +
+      '<path d="M39 45h22v34H39a17 17 0 0 1 0-34z" fill="#f0bd5e"/>' +
+      '<path d="M61 48v28" stroke="#cfa752" stroke-width="2.6"/>' +
+      '<path d="M33 55a12 12 0 0 1 7-6" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>' +
       '</g>',
     'شراب':
-      '<ellipse cx="60" cy="100" rx="26" ry="5" fill="#0f2b22" opacity=".07"/>' +
-      '<rect x="52" y="19" width="16" height="10" rx="3" fill="#e2896b"/>' +
-      '<rect x="55" y="29" width="10" height="10" fill="#f6ded3"/>' +
-      '<rect x="42" y="37" width="36" height="59" rx="11" fill="#ffffff" stroke="#e2bcae" stroke-width="2"/>' +
-      '<path d="M44 73h32v12a11 11 0 0 1-11 11H55a11 11 0 0 1-11-11V73z" fill="#f7bda7"/>' +
-      '<rect x="48" y="52" width="24" height="17" rx="4" fill="#ffffff" stroke="#ecd8cf" stroke-width="1.5"/>' +
-      '<path d="M52 60h16M52 64h10" stroke="#e6cfc5" stroke-width="1.6" stroke-linecap="round"/>',
+      '<ellipse cx="60" cy="103" rx="28" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="50" y="17" width="20" height="12" rx="4" fill="#dd7f5f"/>' +
+      '<rect x="54" y="27" width="12" height="9" fill="#f6d8cd"/>' +
+      '<rect x="40" y="34" width="40" height="65" rx="13" fill="#ffffff" stroke="#cf9b86" stroke-width="3"/>' +
+      '<path d="M43 73h34v13a13 13 0 0 1-13 13H56a13 13 0 0 1-13-13V73z" fill="#f4a98c"/>' +
+      '<rect x="47" y="50" width="26" height="19" rx="4" fill="#ffffff" stroke="#e6c8bb" stroke-width="2"/>' +
+      '<path d="M52 58h16M52 63h10" stroke="#e2bfb1" stroke-width="2" stroke-linecap="round"/>',
     'بخاخ':
-      '<ellipse cx="60" cy="100" rx="26" ry="5" fill="#0f2b22" opacity=".07"/>' +
-      '<rect x="46" y="35" width="28" height="52" rx="12" fill="#ffffff" stroke="#c2d8ea" stroke-width="2"/>' +
-      '<rect x="52" y="22" width="16" height="13" rx="4" fill="#7fb3d5"/>' +
-      '<path d="M46 60H36a7 7 0 0 0-7 7v6a7 7 0 0 0 7 7h10" fill="#eef5fc" stroke="#c2d8ea" stroke-width="2"/>' +
-      '<rect x="50" y="44" width="20" height="14" rx="3" fill="#f2f8fd"/>' +
-      '<circle cx="88" cy="40" r="2.6" fill="#a8cae4"/><circle cx="96" cy="49" r="2" fill="#a8cae4"/><circle cx="86" cy="53" r="1.8" fill="#a8cae4"/>',
+      '<ellipse cx="60" cy="103" rx="26" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="44" y="33" width="30" height="58" rx="14" fill="#ffffff" stroke="#8fb6d6" stroke-width="3"/>' +
+      '<rect x="50" y="17" width="18" height="15" rx="5" fill="#6fa8cf"/>' +
+      '<path d="M44 60H33a8 8 0 0 0-8 8v7a8 8 0 0 0 8 8h11" fill="#eaf3fc" stroke="#8fb6d6" stroke-width="3"/>' +
+      '<rect x="49" y="42" width="20" height="16" rx="4" fill="#f4f9fd" stroke="#c9dcee" stroke-width="2"/>' +
+      '<circle cx="88" cy="36" r="3" fill="#8fb6d6"/><circle cx="97" cy="46" r="2.4" fill="#8fb6d6"/><circle cx="86" cy="52" r="2.2" fill="#8fb6d6"/>',
     'مرهم':
-      '<ellipse cx="60" cy="100" rx="26" ry="5" fill="#0f2b22" opacity=".07"/>' +
-      '<rect x="48" y="18" width="24" height="12" rx="4" fill="#b39ddb"/>' +
-      '<path d="M51 30h18l8 62H43z" fill="#ffffff" stroke="#d8cdea" stroke-width="2"/>' +
-      '<path d="M46 76h28" stroke="#d8cdea" stroke-width="2"/>' +
-      '<rect x="50" y="46" width="20" height="18" rx="3" fill="#f7f4fd" stroke="#e2d9f2" stroke-width="1.5"/>' +
-      '<path d="M45 88h30" stroke="#e7dff5" stroke-width="3" stroke-linecap="round"/>',
+      '<ellipse cx="60" cy="103" rx="28" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="49" y="15" width="26" height="13" rx="5" fill="#a98fd6"/>' +
+      '<path d="M52 28h20l9 67H43z" fill="#ffffff" stroke="#b9a6d8" stroke-width="3"/>' +
+      '<rect x="49" y="47" width="24" height="20" rx="4" fill="#f8f5fd" stroke="#ddd1f0" stroke-width="2"/>' +
+      '<path d="M52 57h18M52 62h11" stroke="#e2d8f2" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M45 88h32" stroke="#cfc0e8" stroke-width="4" stroke-linecap="round"/>',
     'قطرة':
-      '<ellipse cx="60" cy="100" rx="24" ry="5" fill="#0f2b22" opacity=".07"/>' +
-      '<circle cx="60" cy="26" r="7" fill="#a9ded4"/>' +
-      '<rect x="54" y="31" width="12" height="14" rx="3" fill="#8fd0c2"/>' +
-      '<rect x="46" y="44" width="28" height="51" rx="11" fill="#ffffff" stroke="#b7dcd8" stroke-width="2"/>' +
-      '<rect x="50" y="60" width="20" height="20" rx="3" fill="#f1fbf9" stroke="#cde9e5" stroke-width="1.5"/>' +
-      '<path d="M94 56c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="#7cc9bd"/>',
+      '<ellipse cx="60" cy="103" rx="24" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<circle cx="60" cy="21" r="9" fill="#6fc4b4"/>' +
+      '<rect x="52" y="28" width="16" height="11" rx="3" fill="#7fd0c0"/>' +
+      '<rect x="44" y="38" width="32" height="60" rx="13" fill="#ffffff" stroke="#79c0b9" stroke-width="3"/>' +
+      '<rect x="49" y="58" width="22" height="22" rx="4" fill="#f1fbf9" stroke="#cbe9e5" stroke-width="2"/>' +
+      '<path d="M95 53c6 8 9 13 9 17a9 9 0 0 1-18 0c0-4 3-9 9-17z" fill="#6fc4b4"/>',
     'لبوس':
-      '<ellipse cx="60" cy="100" rx="26" ry="5" fill="#0f2b22" opacity=".07"/>' +
-      '<rect x="38" y="36" width="44" height="40" rx="7" fill="#f8fbfd" stroke="#c9d5e3" stroke-width="2"/>' +
-      '<path d="M38 50h44" stroke="#e4eaf2" stroke-width="2"/>' +
-      '<rect x="44" y="42" width="18" height="4" rx="2" fill="#dbe5f0"/>' +
-      '<path d="M64 66s-12 7-12 17a12 12 0 0 0 24 0c0-10-12-17-12-17z" fill="#ffffff" stroke="#c9d5e3" stroke-width="2"/>' +
-      '<path d="M58 82a6 6 0 0 0 3 5" stroke="#eef2f8" stroke-width="2" stroke-linecap="round"/>',
+      '<ellipse cx="60" cy="103" rx="28" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="32" y="30" width="48" height="44" rx="9" fill="#f8fbfd" stroke="#a9bccf" stroke-width="3"/>' +
+      '<path d="M32 45h48" stroke="#dde6f0" stroke-width="3"/>' +
+      '<rect x="39" y="35" width="20" height="5" rx="2.5" fill="#cfdcea"/>' +
+      '<path d="M64 63s-14 8-14 20a14 14 0 0 0 28 0c0-12-14-20-14-20z" fill="#ffffff" stroke="#a9bccf" stroke-width="3"/>' +
+      '<path d="M57 81a7 7 0 0 0 4 6" stroke="#eaf0f7" stroke-width="2.6" stroke-linecap="round"/>',
     'أخرى':
-      '<ellipse cx="60" cy="100" rx="26" ry="5" fill="#0f2b22" opacity=".07"/>' +
-      '<rect x="39" y="36" width="42" height="48" rx="7" fill="#ffffff" stroke="#cfe0d7" stroke-width="2"/>' +
-      '<path d="M39 52h42" stroke="#e8f0eb" stroke-width="2"/>' +
-      '<rect x="56" y="60" width="8" height="20" rx="2" fill="#9ec5b4"/>' +
-      '<rect x="50" y="66" width="20" height="8" rx="2" fill="#9ec5b4"/>'
+      '<ellipse cx="60" cy="103" rx="28" ry="6" fill="#0f2b22" opacity=".08"/>' +
+      '<rect x="35" y="32" width="50" height="58" rx="9" fill="#ffffff" stroke="#8dbba4" stroke-width="3"/>' +
+      '<path d="M35 49h50" stroke="#d9e9e1" stroke-width="3"/>' +
+      '<rect x="55" y="57" width="10" height="26" rx="3" fill="#7fae97"/>' +
+      '<rect x="47" y="65" width="26" height="10" rx="3" fill="#7fae97"/>'
   };
 
   function tint(form) { return TINTS[form] || TINTS['أخرى']; }
