@@ -75,6 +75,7 @@
       '<div class="row-actions">' +
         '<button class="mini" type="button" data-act="minus" data-id="' + m.id + '" aria-label="ناقص واحدة">−</button>' +
         '<button class="mini" type="button" data-act="plus" data-id="' + m.id + '" aria-label="زود واحدة">+</button>' +
+        '<a class="mini" href="medicine.html?id=' + encodeURIComponent(m.id) + '" target="_blank" rel="noopener">الصفحة</a>' +
         '<button class="mini" type="button" data-act="edit" data-id="' + m.id + '">تعديل</button>' +
         '<button class="mini danger" type="button" data-act="del" data-id="' + m.id + '" aria-label="حذف">حذف</button>' +
       '</div>';
@@ -232,6 +233,7 @@
     $('f-company').value = m ? m.company : '';
     $('f-barcode').value = m ? m.barcode : '';
     $('f-scientific').value = m ? m.scientific : '';
+    $('f-latin').value = m ? (m.latin || '') : '';
     $('f-uses').value = m ? m.uses : '';
     pendingImage = m && m.image ? m.image : '';
     renderImagePreview();
@@ -263,6 +265,7 @@
       company: $('f-company').value.trim(),
       barcode: $('f-barcode').value.trim(),
       scientific: $('f-scientific').value.trim(),
+      latin: $('f-latin').value.trim(),
       uses: $('f-uses').value.trim(),
       image: pendingImage || '',
       updatedAt: new Date().toISOString()
@@ -475,6 +478,7 @@
     { key: 'company', label: 'الشركة', words: ['الشركة', 'المصنع', 'company', 'brand', 'manufacturer'] },
     { key: 'form', label: 'الشكل', words: ['الشكل', 'شكل الدواء', 'form', 'type'] },
     { key: 'scientific', label: 'الاسم العلمي', words: ['الاسم العلمي', 'المادة الفعالة', 'scientific', 'generic'] },
+    { key: 'latin', label: 'الاسم بالإنجليزي', words: ['الاسم الانجليزي', 'الاسم بالإنجليزي', 'اسم انجليزي', 'english', 'latin', 'name en'] },
     { key: 'barcode', label: 'الباركود', words: ['الباركود', 'باركود', 'barcode', 'ean'] },
     { key: 'image', label: 'الصورة (اسم ملف أو لينك)', words: ['صورة', 'صور', 'image', 'photo', 'picture', 'img'] }
   ];
@@ -656,6 +660,7 @@
         company: String(get('company') || '').trim(),
         form: String(get('form') || '').trim(),
         scientific: String(get('scientific') || '').trim(),
+        latin: String(get('latin') || '').trim(),
         barcode: String(get('barcode') || '').trim(),
         updatedAt: new Date().toISOString()
       });
@@ -677,6 +682,7 @@
           if (n.company) hit.company = n.company;
           if (n.form) hit.form = n.form;
           if (n.scientific) hit.scientific = n.scientific;
+          if (n.latin) hit.latin = n.latin;
           if (n.barcode) hit.barcode = n.barcode;
           if (n.image) { hit.image = n.image; hit.hash = n.hash || ''; hit.hashc = n.hashc || ''; hit.sig = n.sig || ''; hit.ph = n.ph || ''; hit.std = n.std || 0; }
           hit.updatedAt = n.updatedAt;
@@ -827,6 +833,64 @@
     renderPharmacyForm();
     AGM.toast(state.pharmacy ? 'بيانات الصيدلية اتحفظت' : 'كل الخانات فاضية، البلوك مش هيظهر');
   });
+
+  /* ---------- تشغيل الموقع من غير نت ---------- */
+  var offBtn = $('offPrep'), offState = $('offState');
+  var OFF_FILES = [
+    'index.html', 'medicine.html', 'dashboard.html',
+    'assets/css/style.css',
+    'assets/js/data.js', 'assets/js/art.js', 'assets/js/site.js', 'assets/js/medicine.js',
+    'assets/js/dashboard.js', 'assets/js/scan.js', 'assets/js/offline.js',
+    'assets/logo/bowl-of-hygieia.svg', 'assets/icons/icon-180.png',
+    'data/medicines.json', 'data/demo-photos.json', 'data/ingredients.json'
+  ];
+
+  function offSay(msg, ok) {
+    if (!offState) return;
+    offState.textContent = msg;
+    offState.className = 'off-state' + (ok ? ' ok' : '');
+  }
+
+  function offInit() {
+    if (!offBtn) return;
+    if (!window.AGMOFF || !window.AGMOFF.supported) {
+      offSay('المتصفح ده مش بيدعم تشغيل الموقع من غير نت. لو الموقع مفتوح من ملف على الجهاز، افتحه من لينك الموقع.');
+      offBtn.disabled = true;
+      return;
+    }
+    offSay(window.AGMOFF.active()
+      ? 'الموقع محفوظ على الجهاز ده. الصور بتتحمّل من الزرار فوق.'
+      : 'الموقع لسه بيتجهّز. اقفل الصفحة وافتحها تاني، وبعدها اضغط الزرار.');
+  }
+
+  if (offBtn) {
+    offBtn.addEventListener('click', function () {
+      if (!window.AGMOFF || !window.AGMOFF.supported) return;
+      offBtn.disabled = true;
+      offSay('بيجهّز الملفات…');
+      AGM.loadDemo().then(function (map) {
+        var urls = OFF_FILES.slice();
+        Object.keys(map || {}).forEach(function (k) {
+          var p = map[k];
+          if (!p) return;
+          var src = p.thumb || p.file;
+          if (src && urls.indexOf(src) === -1) urls.push(src);
+        });
+        return window.AGMOFF.prefetch(urls, function (done, total) {
+          offSay('بيحمّل ' + done + ' من ' + total + ' ملف…');
+        });
+      }).then(function (r) {
+        offSay(r.failed
+          ? 'خلص ' + (r.total - r.failed) + ' ملف، و' + r.failed + ' مش قادر أجيبهم. جرّب الزرار تاني لما النت يبقى أحسن.'
+          : 'خلص. الموقع وصوره محفوظين على الجهاز ده (' + r.total + ' ملف) وبيفتح من غير نت.', !r.failed);
+        AGM.toast('الموقع جاهز للأوفلاين');
+      }).catch(function () {
+        offSay('وقف التحميل في النص. جرّب تاني.');
+      }).then(function () { offBtn.disabled = false; });
+    });
+    if (window.AGMOFF) offInit();
+    else window.addEventListener('load', offInit);
+  }
 
   /* ---------- boot ---------- */
   try { localStorage.removeItem('agm_gh_v1'); } catch (e) {}

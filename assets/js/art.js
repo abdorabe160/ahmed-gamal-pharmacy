@@ -4,15 +4,8 @@ window.ART = (function () {
     'أقراص': ['#e9f7f0', '#cfeadd'],
     'كبسولات': ['#fdf3e0', '#f7e3bd'],
     'شراب': ['#fdece6', '#f8d8cb'],
-    'بخاخ':
-      '<ellipse cx="60" cy="103" rx="26" ry="6" fill="#0f2b22" opacity=".08"/>' +
-      '<rect x="53" y="14" width="18" height="30" rx="6" fill="#6f9dc4"/>' +
-      '<rect x="55" y="9" width="14" height="7" rx="3" fill="#6fa8cf"/>' +
-      '<rect x="46" y="42" width="32" height="52" rx="12" fill="#ffffff" stroke="#6f9dc4" stroke-width="3"/>' +
-      '<rect x="24" y="74" width="26" height="17" rx="7" fill="#eef5fc" stroke="#6f9dc4" stroke-width="3"/>' +
-      '<path d="M28 82h5" stroke="#6f9dc4" stroke-width="3" stroke-linecap="round"/>' +
-      '<rect x="50" y="52" width="24" height="14" rx="4" fill="#f4f9fd" stroke="#c9dcee" stroke-width="2"/>' +
-      '<circle cx="90" cy="32" r="3" fill="#6f9dc4"/><circle cx="97" cy="43" r="2.4" fill="#6f9dc4"/><circle cx="88" cy="47" r="2.2" fill="#6f9dc4"/>',
+    'بخاخ': ['#eaf2fa', '#d3e5f4'],
+    'كريم': ['#f3eefb', '#e4d9f5'],
     'قطرة': ['#e4f5f4', '#ccebe9'],
     'لبوس': ['#edf1f7', '#dbe3ef'],
     'أخرى': ['#eef4f1', '#dde9e3']

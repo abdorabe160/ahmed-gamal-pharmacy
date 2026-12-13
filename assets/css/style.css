@@ -414,3 +414,138 @@ summary{cursor:pointer;font-size:var(--fs-xs);font-weight:700}
   .cats{flex-wrap:wrap;overflow:visible;column-gap:4px;row-gap:0;padding-bottom:5px}
   .cat{padding:7px 8px 5px;font-size:12.5px}
 }
+
+/* ==========================================================================
+   جولة التطوير التانية: صفحة الصنف + البدائل + البحث + الأوفلاين
+   ========================================================================== */
+
+/* ---------- رابط الصنف في المتجر ---------- */
+a.card{color:inherit;text-decoration:none}
+.card .alt-hint{
+  display:block;margin-top:6px;font-size:11px;font-weight:600;color:#7c8b84;line-height:1.6;
+}
+.card .alt-hint.on{color:#0a6a51}
+.card .alt-hint.on::before{
+  content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:#12a37b;margin-inline-end:5px;vertical-align:middle;
+}
+
+/* ---------- ملاحظة البحث التقريبي ---------- */
+.search-note{
+  font-size:12px;color:#6f4606;background:var(--amber-soft);border:1px solid var(--amber-line);
+  border-radius:10px;padding:7px 11px;margin:0 0 10px;line-height:1.7;
+}
+
+/* ---------- صفحة الصنف ---------- */
+.med-wrap{padding-bottom:var(--sp-5)}
+.crumbs{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
+  margin:var(--sp-3) 0 0;line-height:1.8;flex-wrap:wrap;
+}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--green)}
+.crumbs span:last-child{color:var(--ink-2);font-weight:600}
+
+.med-hero{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:14px;margin-top:var(--sp-3);box-shadow:0 1px 2px rgba(19,32,25,.04);
+}
+.med-img{
+  aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(130% 120% at 50% -10%,var(--t2,#e2ebe4),var(--t1,#f0f4f1));
+}
+.med-img img{width:100%;height:100%;object-fit:cover;display:block}
+.med-img svg{width:52%;max-height:92%}
+.med-credit{font-size:10.5px;color:var(--muted);line-height:1.8;margin:8px 0 0}
+.med-name{font-size:20px;font-weight:800;line-height:1.5;margin:12px 0 0;color:var(--ink)}
+.med-sub{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:3px}
+.med-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.med-price{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.med-uses{
+  margin-top:12px;background:var(--green-soft);border-radius:10px;padding:9px 12px;
+  font-size:13px;line-height:1.85;color:var(--ink-2);
+}
+.med-uses b{font-weight:800;color:var(--green-dk)}
+.med-hero .kv{margin-top:12px;font-size:13px}
+.med-hero .kv dt{font-weight:600;color:var(--muted)}
+.med-hero .kv dd{font-weight:600;color:var(--ink);word-break:break-word}
+
+/* ---------- البدائل ---------- */
+.alt-block{margin-top:var(--sp-4)}
+.alt-block h2{font-size:16px;font-weight:800;color:var(--ink);line-height:1.5}
+.alt-intro{font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:4px}
+.callout-line{color:var(--green-dk);font-weight:800}
+
+.alt-group{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 12px 6px;margin-top:10px;
+}
+.alt-group h3{
+  font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.6;
+  display:flex;align-items:center;gap:7px;
+}
+.alt-count{
+  font-size:10.5px;font-weight:700;color:var(--green-dk);background:var(--green-soft);
+  border-radius:999px;padding:1px 7px;
+}
+.alt-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:2px}
+.alt-list{list-style:none;margin:6px 0 0;padding:0}
+.alt-row + .alt-row{border-top:1px solid var(--line-2)}
+.alt-row a{
+  display:flex;align-items:center;gap:10px;padding:9px 0;text-decoration:none;color:inherit;
+}
+.alt-row a:hover .alt-name{color:var(--green)}
+.alt-thumb{
+  width:44px;height:44px;border-radius:9px;flex:0 0 auto;overflow:hidden;
+  display:grid;place-items:center;
+  background:radial-gradient(130% 120% at 50% -10%,var(--t2,#e2ebe4),var(--t1,#f0f4f1));
+}
+.alt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.alt-thumb svg{width:78%;max-height:86%}
+.alt-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.alt-name{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.alt-sci{font-size:10.5px;color:var(--muted);line-height:1.6;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alt-end{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto}
+.alt-price{font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap}
+.alt-price small{font-size:10px;font-weight:600;color:var(--muted)}
+.alt-note-foot{
+  font-size:11px;color:var(--muted);line-height:1.85;margin-top:12px;
+  border-top:1px solid var(--line-2);padding-top:10px;
+}
+.alt-empty{
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  padding:14px;margin-top:10px;font-size:13px;color:var(--ink-2);line-height:1.85;
+}
+.alt-empty-hint{display:block;font-size:11.5px;color:var(--muted);margin-top:6px}
+.alt-empty .btn{margin-top:10px}
+
+@media(min-width:760px){
+  .med-hero{padding:18px}
+  .med-name{font-size:23px}
+  .alt-row a{padding:10px 0}
+}
+
+/* على الشاشات الواسعة: الصورة على جنب والبيانات جانبها، بدل صورة بعرض الصفحة */
+@media(min-width:900px){
+  .med-hero{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
+  .med-img{aspect-ratio:1/1}
+  .med-img svg{width:56%}
+  .med-credit{margin-top:8px}
+  .med-name{margin-top:0}
+  .med-hero .kv{margin-top:14px}
+}
+
+/* ---------- شريط الأوفلاين ---------- */
+.offline-bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:70;
+  background:var(--amber-soft);border-top:1px solid var(--amber-line);color:#6f4606;
+  font-size:12px;font-weight:600;line-height:1.6;text-align:center;padding:7px 12px;
+}
+body.has-offline{padding-bottom:62px}
+.offline-bar[hidden]{display:none}
+
+/* ---------- لوحة: تحميل الموقع للأوفلاين ---------- */
+.off-state{font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:8px}
+.off-state b{color:var(--ink-2)}
+.off-state.ok b{color:var(--green-dk)}

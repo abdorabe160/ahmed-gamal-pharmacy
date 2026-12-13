@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212b1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="assets/css/style.css?v=20261213c1">
 </head>
 <body>
 
@@ -101,6 +103,16 @@
   </section>
 
   <section class="panel">
+    <h2>تشغيل الموقع من غير نت</h2>
+    <p class="hint">الموقع بيحفظ نفسه على الجهاز أول ما يتفتح، فبيفضل شغال لو النت قطع جوه الصيدلية. الزرار ده بيجيب صور الأصناف كمان عشان تبان من غير نت.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="offPrep" type="button">حمّل الموقع للأوفلاين</button>
+    </div>
+    <p class="off-state" id="offState">…</p>
+    <p class="hint" style="margin-top:8px">على الآيباد أو الموبايل: من سفاري أو كروم، «إضافة إلى الشاشة الرئيسية» بيفتح الموقع على طول من غير شريط المتصفح.</p>
+  </section>
+
+  <section class="panel">
     <h2>نشر التعديلات على الموقع</h2>
     <p class="hint" id="publishState">التعديلات اللي بتعملها هنا محفوظة على الجهاز ده بس.</p>
     <div class="actions">
@@ -153,7 +165,8 @@
         <input type="file" id="f-imgfile" accept="image/*" style="display:none">
         <p class="hint" style="margin:6px 0 0">الصورة بتتصغر وتتحفظ على الجهاز ده، وبتظهر في المتجر مكان الرسمة. لو مفيش صورة، المتجر بيرسم شكل الدواء لوحده.</p>
       </div>
-      <div class="field"><label for="f-scientific">الاسم العلمي / المادة الفعالة</label><input id="f-scientific" placeholder="اختياري"></div>
+      <div class="field"><label for="f-scientific">الاسم العلمي / المادة الفعالة</label><input id="f-scientific" placeholder="مثال: باراسيتامول 500 مجم — منه بتتحسب البدائل"></div>
+      <div class="field"><label for="f-latin">الاسم بالإنجليزي</label><input id="f-latin" dir="ltr" placeholder="اختياري، مثال: Panadol" style="text-align:end"></div>
       <div class="field"><label for="f-uses">الفايدة / الاستخدام</label><textarea id="f-uses" placeholder="مثال: مسكن وخافض حرارة"></textarea></div>
       <div class="actions" style="margin-top:14px">
         <button class="btn btn-primary" type="submit" id="fm-save">حفظ</button>
@@ -198,9 +211,10 @@
 
 <div class="wrap"><p class="logo-credit">شعار الصيدلية: Bowl of Hygieia من تصميم <span dir="ltr">David, USA</span>، <a href="https://commons.wikimedia.org/wiki/File:Bowl_Of_Hygieia_by_David.svg" rel="noopener">على ويكيميديا كومنز</a> عبر The Noun Project، رخصة <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. الصور التوضيحية: المصدر والمؤلف والترخيص لكل صورة في <a href="https://github.com/abdorabe160/ahmed-gamal-pharmacy/blob/main/assets/img/demo/LICENSE.md" rel="noopener">ملف تراخيص الصور</a>.</p></div>
 
-<script src="assets/js/data.js?v=20261212b1"></script>
-<script src="assets/js/art.js?v=20261212b1"></script>
-<script src="assets/js/scan.js?v=20261212b1"></script>
-<script src="assets/js/dashboard.js?v=20261212b1"></script>
+<script src="assets/js/data.js?v=20261213c1"></script>
+<script src="assets/js/art.js?v=20261213c1"></script>
+<script src="assets/js/scan.js?v=20261213c1"></script>
+<script src="assets/js/offline.js?v=20261213c1"></script>
+<script src="assets/js/dashboard.js?v=20261213c1"></script>
 </body>
 </html>

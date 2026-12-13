@@ -9,19 +9,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212b1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="assets/css/style.css?v=20261213c1">
 </head>
 <body>
 
 <header class="site-head">
   <div class="wrap">
     <div class="head-row">
-      <div class="brand">
+      <a class="brand" href="index.html">
         <span class="logo" aria-hidden="true">
           <img src="assets/logo/bowl-of-hygieia.svg" alt="" width="32" height="32">
         </span>
         <h1>صيدلية أحمد جمال</h1>
-      </div>
+      </a>
       <div class="searchbox">
         <input id="search" type="search" inputmode="search" placeholder="دوّر على دواء بالاسم أو الفايدة…" autocomplete="off">
         <span class="ico" aria-hidden="true">🔍</span>
@@ -47,6 +49,7 @@
     <p class="count" id="count"></p>
   </div>
 
+  <p class="search-note" id="searchNote" hidden></p>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>مفيش دواء بالاسم ده. جرّب اسم تاني أو امسح البحث.</div>
 </main>
@@ -75,25 +78,9 @@
   </div>
 </footer>
 
-<div class="modal" id="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
-    <div class="sheet-img" id="m-img"></div>
-    <p id="m-credit" hidden></p>
-    <div class="sheet-head">
-      <div>
-        <h2 id="m-title"></h2>
-        <p class="sub" id="m-sub" style="font-size:12.5px;color:var(--muted);margin-top:2px"></p>
-      </div>
-      <button class="x" type="button" id="m-close" aria-label="إغلاق">✕</button>
-    </div>
-    <div id="m-badges" style="display:flex;gap:8px;align-items:center;margin-top:8px"></div>
-    <div class="uses-block" id="m-uses"></div>
-    <dl class="kv" id="m-kv"></dl>
-  </div>
-</div>
-
-<script src="assets/js/data.js?v=20261212b1"></script>
-<script src="assets/js/art.js?v=20261212b1"></script>
-<script src="assets/js/site.js?v=20261212b1"></script>
+<script src="assets/js/data.js?v=20261213c1"></script>
+<script src="assets/js/art.js?v=20261213c1"></script>
+<script src="assets/js/offline.js?v=20261213c1"></script>
+<script src="assets/js/site.js?v=20261213c1"></script>
 </body>
 </html>

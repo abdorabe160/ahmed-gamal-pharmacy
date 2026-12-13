@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصنف | صيدلية أحمد جمال</title>
+<meta name="description" content="بيانات الصنف وبدائله في صيدلية أحمد جمال">
+<meta name="theme-color" content="#0f7b5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261213c1">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true">
+          <img src="assets/logo/bowl-of-hygieia.svg" alt="" width="32" height="32">
+        </span>
+        <h1>صيدلية أحمد جمال</h1>
+      </a>
+      <a class="btn btn-ghost small" href="index.html">كل الأدوية</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap med-wrap">
+  <nav class="crumbs" aria-label="مسار">
+    <a href="index.html">المتجر</a>
+    <span aria-hidden="true">›</span>
+    <span id="crumbName">الصنف</span>
+  </nav>
+
+  <div class="notice" id="sampleNotice" hidden>
+    <span>ℹ️</span>
+    <span><b>بيانات تجريبية:</b> الأسعار والكميات المعروضة للتجربة، مش من مخزن حقيقي.</span>
+  </div>
+
+  <article id="med" hidden>
+    <div class="med-hero">
+      <div class="med-media">
+        <div class="med-img" id="medImg"></div>
+        <p class="med-credit" id="medCredit" hidden></p>
+      </div>
+      <div class="med-info">
+        <h1 class="med-name" id="medName"></h1>
+        <p class="med-sub" id="medSub"></p>
+        <div class="med-badges" id="medBadges"></div>
+        <p class="med-uses" id="medUses"></p>
+        <dl class="kv" id="medKv"></dl>
+      </div>
+    </div>
+
+    <section class="alt-block" id="altBlock" aria-labelledby="altTitle">
+      <h2 id="altTitle">البدائل</h2>
+      <p class="alt-intro" id="altIntro"></p>
+      <div id="altGroups"></div>
+      <p class="alt-note-foot">البدائل دي للاسترشاد من بيانات المخزن. الصيدلي هو اللي يحدد البديل المناسب، والبديل بمادة فعالة مختلفة <b>مش</b> بديل مطابق لنفس الصنف.</p>
+    </section>
+  </article>
+
+  <div class="empty" id="notFound" hidden>
+    <p id="notFoundMsg">الصنف ده مش موجود في القائمة.</p>
+    <p><a class="btn btn-ghost small" href="index.html">ارجع للمتجر</a></p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-bottom">
+      <p id="updated"></p>
+      <p class="logo-credit">شعار الصيدلية: Bowl of Hygieia من تصميم <span dir="ltr">David, USA</span>، <a href="https://commons.wikimedia.org/wiki/File:Bowl_Of_Hygieia_by_David.svg" rel="noopener">على ويكيميديا كومنز</a> عبر The Noun Project، رخصة <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js?v=20261213c1"></script>
+<script src="assets/js/art.js?v=20261213c1"></script>
+<script src="assets/js/offline.js?v=20261213c1"></script>
+<script src="assets/js/medicine.js?v=20261213c1"></script>
+</body>
+</html>
